@@ -14,6 +14,7 @@ import {
 
 import {
   buildMatches,
+  explainFeatures,
   leagueStats,
   pairSimilarity,
   percentile,
@@ -414,5 +415,28 @@ describe("PCA style map", () => {
           players[0].id
       )
     ).toBe(false);
+  });
+});
+
+describe("strict similarity statistics", () => {
+  test.each([undefined, null, NaN, Infinity, "0"])("rejects invalid statistic %s", (value) => {
+    const players = makePlayers();
+    const stats = leagueStats(players);
+    const invalid = { ...players[0], pts: value };
+    expect(() => leagueStats([invalid])).toThrow(TypeError);
+    expect(() => percentile([invalid], "pts", 0)).toThrow(TypeError);
+    expect(() => percentile(players, "pts", value)).toThrow(TypeError);
+    expect(() => pairSimilarity(invalid, players[1], balanced, stats)).toThrow(TypeError);
+    expect(() => explainFeatures(players[1], invalid, stats, balanced)).toThrow(TypeError);
+  });
+
+  test("genuine zero remains a valid observation", () => {
+    const players = makePlayers(2);
+    players[0].pts = 0;
+    players[1].pts = 10;
+    const stats = leagueStats(players);
+    expect(stats.pts).toEqual({ mean: 5, std: 5 });
+    expect(percentile(players, "pts", 0)).toBe(25);
+    expect(pairSimilarity(players[0], players[0], balanced, stats)).toBeCloseTo(100);
   });
 });

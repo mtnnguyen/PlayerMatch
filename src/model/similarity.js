@@ -1,11 +1,18 @@
 import { FEATURES } from "../config/modelConfig";
 
+function requireFinite(value, key) {
+  if (!Number.isFinite(value)) {
+    throw new TypeError(`Invalid player statistic: ${key}`);
+  }
+  return value;
+}
+
 export function leagueStats(players) {
   const out = {};
 
   for (const { key } of FEATURES) {
     const values = players.map(
-      (player) => Number(player[key] ?? 0)
+      (player) => requireFinite(player[key], key)
     );
 
     const mean =
@@ -32,13 +39,13 @@ export function percentile(players, key, value) {
     return 0;
   }
 
-  const target = Number(value ?? 0);
+  const target = requireFinite(value, key);
 
   let below = 0;
   let equal = 0;
 
   for (const player of players) {
-    const current = Number(player[key] ?? 0);
+    const current = requireFinite(player[key], key);
 
     if (current < target) {
       below += 1;
@@ -55,7 +62,7 @@ export function percentile(players, key, value) {
 function vector(player, stats, weights) {
   return FEATURES.map(({ key }) => {
     const zScore =
-      (Number(player[key] ?? 0) - stats[key].mean) /
+      (requireFinite(player[key], key) - stats[key].mean) /
       stats[key].std;
 
     return zScore * Math.sqrt(weights[key] ?? 1);
@@ -169,11 +176,11 @@ export function explainFeatures(
     const { key } = feature;
 
     const leftZ =
-      (Number(left[key] ?? 0) - stats[key].mean) /
+      (requireFinite(left[key], key) - stats[key].mean) /
       stats[key].std;
 
     const rightZ =
-      (Number(right[key] ?? 0) - stats[key].mean) /
+      (requireFinite(right[key], key) - stats[key].mean) /
       stats[key].std;
 
     const contribution = denominator

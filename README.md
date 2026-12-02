@@ -129,3 +129,7 @@ npm run build
 **Deployment:** Vercel
 
 Cached-data training and tests use the pinned Python 3.12 environment in `requirements-offline.txt`. NBA API ingestion is a separate workflow; see [reproducibility](docs/REPRODUCIBILITY.md) before refreshing data.
+
+### Similarity input contract
+
+Similarity calculations require finite numeric feature values, matching dataset validation. Missing values, numeric strings and non-finite numbers are rejected rather than silently converted to zero. Genuine numeric zeros remain valid. No imputation is performed.

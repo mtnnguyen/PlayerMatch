@@ -1,14 +1,6 @@
 import React from "react";
 
 import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  History,
-  TrendingUp,
-} from "lucide-react";
-
-import {
   formatHistoricalValue,
 } from "../model/historical";
 
@@ -17,15 +9,13 @@ import SimilarityHistoryChart from "./SimilarityHistoryChart";
 import TrendLineChart from "./TrendLineChart";
 
 function TrendCard({
-  title,
+  side,
   name,
   trend,
   feature,
 }) {
   return (
-    <article className="trend-read-player">
-      <span>{title}</span>
-
+    <article className={`trend-read-player trend-read-player--${side}`}>
       <strong>{name}</strong>
 
       {trend ? (
@@ -38,10 +28,7 @@ function TrendCard({
               )}
             </b>
 
-            <ArrowRight
-              size={14}
-              aria-hidden="true"
-            />
+            <span aria-hidden="true">→</span>
 
             <b>
               {formatHistoricalValue(
@@ -88,17 +75,6 @@ function HistoryMissing({
   return (
     <section className="history-missing v3-card">
       <div>
-        <History
-          size={28}
-          aria-hidden="true"
-        />
-
-        <span>
-          {loading
-            ? "LOADING HISTORICAL DATA"
-            : "HISTORICAL DATA REQUIRED"}
-        </span>
-
         <h2>
           {loading
             ? "Loading multi-season analysis…"
@@ -205,16 +181,6 @@ export default function TrendsView({
         aria-label="Historical analysis views"
       >
         <div>
-          <span>
-            HISTORICAL ANALYSIS
-          </span>
-
-          <strong>
-            {allSeasons.length} seasons loaded
-          </strong>
-        </div>
-
-        <div>
           <button
             type="button"
             className={
@@ -229,10 +195,6 @@ export default function TrendsView({
               )
             }
           >
-            <TrendingUp
-              size={15}
-              aria-hidden="true"
-            />
             Development
           </button>
 
@@ -250,10 +212,6 @@ export default function TrendsView({
               )
             }
           >
-            <Activity
-              size={15}
-              aria-hidden="true"
-            />
             Similarity over time
           </button>
         </div>
@@ -288,19 +246,11 @@ export default function TrendsView({
 
           <aside className="v3-card historical-read-card">
             <div className="v3-card-title">
-              <div>
-                <span>
-                  DEVELOPMENT READ
-                </span>
-
-                <h3>
-                  What changed?
-                </h3>
-              </div>
+              <h3>What changed</h3>
             </div>
 
             <TrendCard
-              title="Primary player"
+              side="left"
               name={
                 model.selectedPlayer
                   .name
@@ -314,7 +264,7 @@ export default function TrendsView({
             />
 
             <TrendCard
-              title="Comparison player"
+              side="right"
               name={
                 model.comparisonPlayer
                   .name
@@ -328,10 +278,6 @@ export default function TrendsView({
             />
 
             <article className="historical-comparison-read">
-              <span>
-                Comparison takeaway
-              </span>
-
               <p>
                 {
                   model.trendRead
@@ -341,23 +287,12 @@ export default function TrendsView({
             </article>
 
             <article className="historical-caution">
-              <AlertTriangle
-                size={16}
-                aria-hidden="true"
-              />
-
-              <div>
-                <span>
-                  Important limitation
-                </span>
-
-                <p>
+              <p>
                   {
                     model.trendRead
                       ?.caveat
                   }
                 </p>
-              </div>
             </article>
           </aside>
         </div>
@@ -380,15 +315,7 @@ export default function TrendsView({
 
           <aside className="v3-card historical-read-card similarity-read-card">
             <div className="v3-card-title">
-              <div>
-                <span>
-                  RELATIONSHIP OVER TIME
-                </span>
-
-                <h3>
-                  Has the matchup changed?
-                </h3>
-              </div>
+              <h3>Similarity by season</h3>
             </div>
 
             {similarity ? (
@@ -425,7 +352,7 @@ export default function TrendsView({
                       {similarity.first.score.toFixed(
                         0
                       )}
-                      %
+                      /100
                     </b>
                   </div>
                 </article>
@@ -448,7 +375,7 @@ export default function TrendsView({
                       {similarity.latest.score.toFixed(
                         0
                       )}
-                      %
+                      /100
                     </b>
                   </div>
                 </article>
@@ -464,7 +391,7 @@ export default function TrendsView({
                       {similarity.peak.score.toFixed(
                         0
                       )}
-                      %
+                      /100
                     </strong>
                     {" in "}
                     {similarity.peak.season}
@@ -473,7 +400,7 @@ export default function TrendsView({
                       {similarity.low.score.toFixed(
                         0
                       )}
-                      %
+                      /100
                     </strong>
                     {" in "}
                     {similarity.low.season}
@@ -486,23 +413,12 @@ export default function TrendsView({
                 </article>
 
                 <article className="historical-caution">
-                  <AlertTriangle
-                    size={16}
-                    aria-hidden="true"
-                  />
-
-                  <div>
-                    <span>
-                      Important limitation
-                    </span>
-
-                    <p>
+              <p>
                       {
                         similarity.caveat
                       }
                     </p>
-                  </div>
-                </article>
+            </article>
               </>
             ) : (
               <article className="history-no-overlap">

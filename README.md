@@ -1,6 +1,6 @@
 # PlayerMatch
 
-![PlayerMatch dashboard preview](docs/PlayerMatch.jpg)
+![Matchup page comparing Luka Dončić and Julius Randle](docs/matchup.png)
 [Live app](https://playermatch.vercel.app) · [Research paper](docs/PlayerMatch_Research_Paper.pdf) · [Model card](docs/MODEL_CARD.md) · [Case study](docs/CASE_STUDY.md) · [Reproduce](docs/REPRODUCIBILITY.md)
 
 The question behind PlayerMatch is simple: if you want to predict an NBA player's next season, does a trained model beat just assuming next season looks like this one? On a held-out 2025-26 season, Ridge regression beat that persistence baseline on all five stats I forecast, but only by 1.7% to 10.9%. Gradient boosting never did well enough to justify its extra complexity. For the top 10% of scorers, persistence was more accurate than Ridge on true shooting percentage and on rebounds.

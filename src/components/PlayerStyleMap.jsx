@@ -4,10 +4,6 @@ import {
 } from "react";
 
 import {
-  Info,
-} from "lucide-react";
-
-import {
   nearestOnMap,
   runPCA,
 } from "../model/pca";
@@ -167,12 +163,9 @@ export default function PlayerStyleMap({
       <section className="v3-card analytics-chart-card">
         <div className="v3-card-title analytics-chart-title">
           <div>
-            <span>
-              MULTIVARIATE PLAYER MAP
-            </span>
 
             <h3>
-              Player Style Map
+              Style map
             </h3>
 
             <p>
@@ -434,7 +427,7 @@ export default function PlayerStyleMap({
             ) : (
               <>
                 <strong>
-                  Explore player styles
+                  Hover a dot
                 </strong>
 
                 <span>
@@ -449,12 +442,9 @@ export default function PlayerStyleMap({
       <aside className="v3-card style-map-insight-card">
         <div className="v3-card-title">
           <div>
-            <span>
-              ANALYST READ
-            </span>
 
             <h3>
-              How should I read this map?
+              Reading the map
             </h3>
           </div>
         </div>
@@ -534,12 +524,7 @@ export default function PlayerStyleMap({
                   }
                 >
                   <span>
-                    {String(
-                      index + 1
-                    ).padStart(
-                      2,
-                      "0"
-                    )}
+                    {index + 1}
                   </span>
 
                   <strong>
@@ -563,7 +548,7 @@ export default function PlayerStyleMap({
 
         <article className="visual-insight-caution">
           <span>
-            Important limitation
+            Limits
           </span>
 
           <p>
@@ -595,11 +580,7 @@ export default function PlayerStyleMap({
           </p>
 
           <p>
-            <Info
-              size={13}
-              aria-hidden="true"
-            />
-            {" "}The map uses standardized features and the active {profile} model weights before PCA.
+            The map uses standardized features and the active {profile} model weights before PCA.
           </p>
         </details>
       </aside>

@@ -161,7 +161,6 @@ export default function ScatterPlot({
       <section className="v3-card analytics-chart-card">
         <div className="v3-card-title analytics-chart-title">
           <div>
-            <span>PLAYER LANDSCAPE</span>
             <h3>
               How two stats move together
             </h3>
@@ -523,7 +522,7 @@ export default function ScatterPlot({
             ) : (
               <>
                 <strong>
-                  Explore the league
+                  Hover a dot
                 </strong>
                 <span>
                   Hover any dot for exact values. Click a player to make them the comparison.
@@ -537,9 +536,8 @@ export default function ScatterPlot({
       <aside className="v3-card visual-insight-card">
         <div className="v3-card-title">
           <div>
-            <span>ANALYST READ</span>
             <h3>
-              What does this chart say?
+              What it shows
             </h3>
           </div>
         </div>
@@ -570,7 +568,7 @@ export default function ScatterPlot({
 
         <article className="visual-insight-caution">
           <span>
-            Do not overread it
+            Limits
           </span>
           <p>{summary.caveat}</p>
         </article>

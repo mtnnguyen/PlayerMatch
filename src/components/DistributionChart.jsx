@@ -125,9 +125,8 @@ export default function DistributionChart({
       <section className="v3-card analytics-chart-card">
         <div className="v3-card-title analytics-chart-title">
           <div>
-            <span>LEAGUE DISTRIBUTION</span>
             <h3>
-              Where does this number sit in the NBA?
+              League distribution
             </h3>
             <p>
               The bars show how common each range is across the eligible player pool.
@@ -361,9 +360,8 @@ export default function DistributionChart({
       <aside className="v3-card visual-insight-card">
         <div className="v3-card-title">
           <div>
-            <span>ANALYST READ</span>
             <h3>
-              Is this stat actually unusual?
+              Where they rank
             </h3>
           </div>
         </div>
@@ -396,7 +394,7 @@ export default function DistributionChart({
 
         <article className="visual-insight-caution">
           <span>
-            Do not overread it
+            Limits
           </span>
           <p>{summary.caveat}</p>
         </article>

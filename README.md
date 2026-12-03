@@ -3,7 +3,7 @@
 ![PlayerMatch dashboard preview](docs/PlayerMatch.jpg)
 [Live app](https://playermatch.vercel.app) · [Research paper](docs/PlayerMatch_Research_Paper.pdf) · [Model card](docs/MODEL_CARD.md) · [Case study](docs/CASE_STUDY.md) · [Reproduce](docs/REPRODUCIBILITY.md)
 
-The question behind PlayerMatch is simple: if you want to predict an NBA player's next season, does a trained model beat just assuming next season looks like this one? On a held-out 2025-26 season, Ridge regression beat that persistence baseline on all five stats I forecast, but only by 1.7% to 10.9%. Gradient boosting never did well enough to justify its extra complexity. For the top 10% of scorers, persistence was more accurate than Ridge on true shooting percentage.
+The question behind PlayerMatch is simple: if you want to predict an NBA player's next season, does a trained model beat just assuming next season looks like this one? On a held-out 2025-26 season, Ridge regression beat that persistence baseline on all five stats I forecast, but only by 1.7% to 10.9%. Gradient boosting never did well enough to justify its extra complexity. For the top 10% of scorers, persistence was more accurate than Ridge on true shooting percentage and on rebounds.
 
 TODO (Martin): one or two sentences on why you wanted to build this.
 
@@ -33,12 +33,14 @@ I forecast PTS, REB, AST, TS% and USG% for the next season with three candidates
 
 Ridge was selected for every target. The gain over persistence is real but modest, and it changes a lot from stat to stat.
 
-The TS% result has an important exception. Among the 33 players who were in the top 10% of scorers in the source season, persistence had lower error than Ridge:
+There are two exceptions. Among the 33 players who were in the top 10% of scorers in the source season, persistence had lower error than Ridge on true shooting and on rebounds:
 
-| Group | Players | Ridge MAE | Persistence MAE | Change |
-| --- | ---: | ---: | ---: | ---: |
-| All eligible | 327 | 3.107 | 3.487 | 10.9% better |
-| Top 10% scorers | 33 | 2.456 | 2.318 | 6.0% worse |
+| Stat | Group | Players | Ridge MAE | Persistence MAE | Change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TS% | All eligible | 327 | 3.107 | 3.487 | 10.9% better |
+| TS% | Top 10% scorers | 33 | 2.456 | 2.318 | 6.0% worse |
+| REB | All eligible | 327 | 0.814 | 0.865 | 5.9% better |
+| REB | Top 10% scorers | 33 | 0.873 | 0.773 | 13.0% worse |
 
 This is one season and a small group, so it describes what happened rather than proving why. The [case study](docs/CASE_STUDY.md) goes through it, including the survivorship bias created by the eligibility filter.
 

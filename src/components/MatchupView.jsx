@@ -4,7 +4,7 @@ import DecisionBrief from "./DecisionBrief";
 
 export default function MatchupView({ model }) {
   return (
-    <section className="v3-view matchup-view">
+    <section className="main-view matchup-view">
       <MatchupStage
         allPlayers={model.players}
         comparisonPool={model.comparisonPool}

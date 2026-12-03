@@ -13,7 +13,7 @@ export default function AnalysisView({
   onEditMatchup,
 }) {
   return (
-    <section className="v3-view analysis-view">
+    <section className="main-view analysis-view">
       <MatchContext
         left={model.selectedPlayer}
         right={model.comparisonPlayer}

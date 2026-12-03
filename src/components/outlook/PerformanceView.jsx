@@ -55,8 +55,8 @@ export function PerformanceView({
 
   return (
     <div className="model-performance-grid">
-      <section className="v3-card performance-table-card">
-        <div className="v3-card-title">
+      <section className="panel performance-table-card">
+        <div className="panel-title">
           <h3>Held-out season: model against persistence</h3>
         </div>
 
@@ -143,8 +143,8 @@ export function PerformanceView({
         </div>
       </section>
 
-      <aside className="v3-card performance-read-card">
-        <div className="v3-card-title">
+      <aside className="panel performance-read-card">
+        <div className="panel-title">
           <h3>
             {projectionMeta(activeTarget).label}
           </h3>

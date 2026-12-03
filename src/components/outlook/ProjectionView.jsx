@@ -39,8 +39,8 @@ function ProjectionTable({
   onTargetChange,
 }) {
   return (
-    <section className="v3-card projection-table-card">
-      <div className="v3-card-title">
+    <section className="panel projection-table-card">
+      <div className="panel-title">
         <div>
           <h3>{projectionSeason} projections</h3>
           <p>
@@ -131,8 +131,8 @@ function ProjectionRead({
   ]);
 
   return (
-    <aside className="v3-card projection-read-card">
-      <div className="v3-card-title">
+    <aside className="panel projection-read-card">
+      <div className="panel-title">
         <h3>{projectionMeta(target).label}</h3>
       </div>
 

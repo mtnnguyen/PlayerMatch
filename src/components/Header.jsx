@@ -21,7 +21,7 @@ export default function Header({
         Skip to main content
       </a>
 
-      <header className="workbench-header v3-header">
+      <header className="workbench-header site-header">
         <div className="workbench-brand">
           <div>
             <strong>PlayerMatch</strong>
@@ -29,7 +29,7 @@ export default function Header({
           </div>
         </div>
 
-        <nav className="v3-nav" aria-label="PlayerMatch views">
+        <nav className="main-nav" aria-label="PlayerMatch views">
           {VIEWS.map(([key, label]) => (
             <button
               type="button"
@@ -44,7 +44,7 @@ export default function Header({
         </nav>
 
         <div className="workbench-meta">
-          <span className="header-model v3-model-status">
+          <span className="header-model model-status">
             {profile} weights, {statBasisLabel.toLowerCase()}
           </span>
 

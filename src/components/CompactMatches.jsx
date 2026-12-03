@@ -11,8 +11,8 @@ export default function CompactMatches({
     .slice(0, limit);
 
   return (
-    <section className="v3-card compact-matches-card">
-      <div className="v3-card-title">
+    <section className="panel compact-matches-card">
+      <div className="panel-title">
         <h3>Other close matches</h3>
         <small>of {matches.length} players</small>
       </div>

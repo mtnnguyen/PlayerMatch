@@ -14,7 +14,7 @@ body {
   overflow: hidden;
 }
 
-.v3-shell {
+.app-shell {
   height: 100vh;
   display: grid;
   grid-template-rows: 68px minmax(0, 1fr);
@@ -22,7 +22,7 @@ body {
   background: #e8e7e1;
 }
 
-.v3-header {
+.site-header {
   position: relative;
   top: auto;
   min-height: 68px;
@@ -30,14 +30,14 @@ body {
   grid-template-columns: 280px minmax(0, 1fr) auto;
 }
 
-.v3-nav {
+.main-nav {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
 
-.v3-nav button {
+.main-nav button {
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -53,40 +53,40 @@ body {
   cursor: pointer;
 }
 
-.v3-nav button:hover {
+.main-nav button:hover {
   color: white;
   background: #151a21;
 }
 
-.v3-nav button.active {
+.main-nav button.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
-.v3-model-status {
+.model-status {
   white-space: nowrap;
 }
 
-.v3-stage {
+.main-stage {
   min-height: 0;
   height: 100%;
   padding: 12px 16px 14px;
   overflow: hidden;
 }
 
-.v3-view {
+.main-view {
   height: 100%;
   min-height: 0;
 }
 
-.v3-card {
+.panel {
   min-height: 0;
   overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--line);
 }
 
-.v3-card-title {
+.panel-title {
   min-height: 58px;
   display: flex;
   align-items: center;
@@ -96,7 +96,7 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
-.v3-card-title > div > span {
+.panel-title > div > span {
   display: block;
   margin-bottom: 3px;
   color: #666c74;
@@ -105,7 +105,7 @@ body {
   text-transform: uppercase;
 }
 
-.v3-card-title h3 {
+.panel-title h3 {
   margin: 0;
   font-size: 17px;
   line-height: 1.05;
@@ -202,16 +202,16 @@ body {
   border-color: #2a3039;
 }
 
-.compact-matches-card .v3-card-title {
+.compact-matches-card .panel-title {
   color: white;
   border-bottom-color: #2a3039;
 }
 
-.compact-matches-card .v3-card-title h3 {
+.compact-matches-card .panel-title h3 {
   color: white;
 }
 
-.compact-matches-card .v3-card-title > small {
+.compact-matches-card .panel-title > small {
   color: #a3aab4;
   font-size: 12px;
 }
@@ -461,18 +461,18 @@ body {
 }
 
 .analysis-view-rail .analysis-card-title,
-.analysis-view-rail .v3-card-title {
+.analysis-view-rail .panel-title {
   min-height: 46px;
   padding: 7px 10px;
 }
 
 .analysis-view-rail .analysis-card-title h3,
-.analysis-view-rail .v3-card-title h3 {
+.analysis-view-rail .panel-title h3 {
   font-size: 14px;
 }
 
 .analysis-view-rail .analysis-card-title span,
-.analysis-view-rail .v3-card-title span {
+.analysis-view-rail .panel-title span {
   font-size: 12px;
 }
 
@@ -911,40 +911,40 @@ body {
     overflow: auto;
   }
 
-  .v3-shell {
+  .app-shell {
     height: auto;
     min-height: 100vh;
     grid-template-rows: auto auto;
     overflow: visible;
   }
 
-  .v3-stage {
+  .main-stage {
     min-height: 720px;
     height: auto;
     overflow: visible;
   }
 
-  .v3-view {
+  .main-view {
     height: auto;
   }
 }
 
 @media (max-width: 980px) {
-  .v3-header {
+  .site-header {
     height: auto;
     grid-template-columns: 1fr auto;
     gap: 8px;
     padding: 8px 10px;
   }
 
-  .v3-nav {
+  .main-nav {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: flex-start;
     overflow-x: auto;
   }
 
-  .v3-model-status {
+  .model-status {
     display: none;
   }
 
@@ -993,11 +993,11 @@ body {
 }
 
 @media (max-width: 720px) {
-  .v3-stage {
+  .main-stage {
     padding: 8px;
   }
 
-  .v3-nav button {
+  .main-nav button {
     padding: 0 9px;
     font-size: 13px;
   }
@@ -2601,7 +2601,7 @@ body {
 }
 
 /* Five main nav items still fit on normal desktop; tighten slightly. */
-.v3-nav button {
+.main-nav button {
   padding-left: 11px;
   padding-right: 11px;
 }
@@ -2613,7 +2613,7 @@ body {
       minmax(310px, 0.72fr);
   }
 
-  .v3-nav button {
+  .main-nav button {
     padding-left: 8px;
     padding-right: 8px;
   }
@@ -2624,13 +2624,13 @@ body {
     overflow: auto;
   }
 
-  .v3-shell {
+  .app-shell {
     height: auto;
     min-height: 100vh;
     overflow: visible;
   }
 
-  .v3-stage {
+  .main-stage {
     min-height: 680px;
     overflow: visible;
   }
@@ -2770,7 +2770,7 @@ body {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-.projection-table-card .v3-card-title p {
+.projection-table-card .panel-title p {
   max-width: 640px;
   margin: 4px 0 0;
   color: #5d636b;
@@ -3248,32 +3248,32 @@ body {
 }
 
 /* Six main views: keep desktop nav compact. */
-.v3-nav {
+.main-nav {
   gap: 4px;
 }
 
-.v3-nav button {
+.main-nav button {
   padding-left: 8px;
   padding-right: 8px;
   font-size: 13px;
 }
 
 @media (max-width: 1200px) {
-  .v3-header {
+  .site-header {
     grid-template-columns:
       240px
       minmax(0, 1fr)
       auto;
   }
 
-  .v3-nav button {
+  .main-nav button {
     gap: 4px;
     padding-left: 6px;
     padding-right: 6px;
     font-size: 13px;
   }
 
-  .v3-nav button svg {
+  .main-nav button svg {
     display: none;
   }
 }
@@ -3283,13 +3283,13 @@ body {
     overflow: auto;
   }
 
-  .v3-shell {
+  .app-shell {
     height: auto;
     min-height: 100vh;
     overflow: visible;
   }
 
-  .v3-stage {
+  .main-stage {
     min-height: 700px;
     overflow: visible;
   }

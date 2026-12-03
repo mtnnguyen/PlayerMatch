@@ -2,8 +2,8 @@ export default function DecisionBrief({ brief }) {
   if (!brief) return null;
 
   return (
-    <section className="v3-card decision-brief-card">
-      <div className="v3-card-title">
+    <section className="panel decision-brief-card">
+      <div className="panel-title">
         <h3>Why this score</h3>
       </div>
 

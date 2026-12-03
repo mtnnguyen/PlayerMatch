@@ -122,8 +122,8 @@ export default function DistributionChart({
 
   return (
     <div className="visual-analytics-grid">
-      <section className="v3-card analytics-chart-card">
-        <div className="v3-card-title analytics-chart-title">
+      <section className="panel analytics-chart-card">
+        <div className="panel-title analytics-chart-title">
           <div>
             <h3>
               League distribution
@@ -357,8 +357,8 @@ export default function DistributionChart({
         </div>
       </section>
 
-      <aside className="v3-card visual-insight-card">
-        <div className="v3-card-title">
+      <aside className="panel visual-insight-card">
+        <div className="panel-title">
           <div>
             <h3>
               Where they rank

@@ -56,7 +56,7 @@ export default function App() {
   const statBasisLabel = STAT_BASES[model.statBasis].label;
 
   return (
-    <div className="app-shell v3-shell">
+    <div className="app-shell">
       <Header
         season={model.dataset.meta?.season}
         activeView={activeView}
@@ -66,7 +66,7 @@ export default function App() {
         onOpenMethodology={() => setShowMethodology(true)}
       />
 
-      <main className="v3-stage" id="main-content" tabIndex="-1">
+      <main className="main-stage" id="main-content" tabIndex="-1">
         {activeView === "matchup" && (
           <MatchupView model={model} />
         )}

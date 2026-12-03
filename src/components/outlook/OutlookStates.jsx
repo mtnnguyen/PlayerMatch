@@ -9,7 +9,7 @@ export function OutlookMissing({
   onRetry,
 }) {
   return (
-    <section className="outlook-missing v3-card">
+    <section className="outlook-missing panel">
       <BrainCircuit
         size={31}
         aria-hidden="true"
@@ -46,7 +46,7 @@ export function OutlookHistoryState({
     model.historyLoading;
 
   return (
-    <section className="outlook-missing v3-card">
+    <section className="outlook-missing panel">
       <History
         size={31}
         aria-hidden="true"

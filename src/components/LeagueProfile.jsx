@@ -12,8 +12,8 @@ export default function LeagueProfile({
   right,
 }) {
   return (
-    <section className="v3-card league-profile-card">
-      <div className="v3-card-title league-profile-title">
+    <section className="panel league-profile-card">
+      <div className="panel-title league-profile-title">
         <div>
           <h3>Each stat against the league average</h3>
           <p>

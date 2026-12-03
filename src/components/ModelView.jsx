@@ -35,7 +35,7 @@ export default function ModelView({
   onEditMatchup,
 }) {
   return (
-    <section className="v3-view model-view">
+    <section className="main-view model-view">
       <MatchContext
         left={model.selectedPlayer}
         right={model.comparisonPlayer}
@@ -47,8 +47,8 @@ export default function ModelView({
       />
 
       <div className="model-view-grid">
-        <section className="v3-card model-controls-card">
-          <div className="v3-card-title">
+        <section className="panel model-controls-card">
+          <div className="panel-title">
             <h3>What counts as similar</h3>
           </div>
 
@@ -77,8 +77,8 @@ export default function ModelView({
           )}
         </section>
 
-        <aside className="v3-card model-guide-card">
-          <div className="v3-card-title">
+        <aside className="panel model-guide-card">
+          <div className="panel-title">
             <h3>What the settings do</h3>
           </div>
 

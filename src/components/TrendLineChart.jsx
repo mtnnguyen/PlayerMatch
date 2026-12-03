@@ -155,8 +155,8 @@ export default function TrendLineChart({
     );
 
   return (
-    <section className="v3-card historical-chart-card">
-      <div className="v3-card-title historical-chart-title">
+    <section className="panel historical-chart-card">
+      <div className="panel-title historical-chart-title">
         <div>
           <h3>Season by season</h3>
           <p>

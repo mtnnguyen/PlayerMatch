@@ -73,7 +73,7 @@ function HistoryMissing({
   onRetry,
 }) {
   return (
-    <section className="history-missing v3-card">
+    <section className="history-missing panel">
       <div>
         <h2>
           {loading
@@ -111,7 +111,7 @@ export default function TrendsView({
     !model.historyAvailable
   ) {
     return (
-      <section className="v3-view trends-view">
+      <section className="main-view trends-view">
         <MatchContext
           left={model.selectedPlayer}
           right={model.comparisonPlayer}
@@ -156,7 +156,7 @@ export default function TrendsView({
     model.similarityHistorySummary;
 
   return (
-    <section className="v3-view trends-view">
+    <section className="main-view trends-view">
       <MatchContext
         left={model.selectedPlayer}
         right={model.comparisonPlayer}
@@ -244,8 +244,8 @@ export default function TrendsView({
             }
           />
 
-          <aside className="v3-card historical-read-card">
-            <div className="v3-card-title">
+          <aside className="panel historical-read-card">
+            <div className="panel-title">
               <h3>What changed</h3>
             </div>
 
@@ -313,8 +313,8 @@ export default function TrendsView({
             }
           />
 
-          <aside className="v3-card historical-read-card similarity-read-card">
-            <div className="v3-card-title">
+          <aside className="panel historical-read-card similarity-read-card">
+            <div className="panel-title">
               <h3>Similarity by season</h3>
             </div>
 

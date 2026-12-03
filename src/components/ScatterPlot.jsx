@@ -158,8 +158,8 @@ export default function ScatterPlot({
 
   return (
     <div className="visual-analytics-grid">
-      <section className="v3-card analytics-chart-card">
-        <div className="v3-card-title analytics-chart-title">
+      <section className="panel analytics-chart-card">
+        <div className="panel-title analytics-chart-title">
           <div>
             <h3>
               How two stats move together
@@ -533,8 +533,8 @@ export default function ScatterPlot({
         </div>
       </section>
 
-      <aside className="v3-card visual-insight-card">
-        <div className="v3-card-title">
+      <aside className="panel visual-insight-card">
+        <div className="panel-title">
           <div>
             <h3>
               What it shows

@@ -25,7 +25,7 @@ export default function VisualsView({
     model.friendlyProfileSummary;
 
   return (
-    <section className="v3-view visuals-view visuals-view--expanded">
+    <section className="main-view visuals-view visuals-view--expanded">
       <MatchContext
         left={model.selectedPlayer}
         right={model.comparisonPlayer}
@@ -70,8 +70,8 @@ export default function VisualsView({
               }
             />
 
-            <aside className="human-read-card v3-card">
-              <div className="v3-card-title">
+            <aside className="human-read-card panel">
+              <div className="panel-title">
                 <h3>What stands out</h3>
               </div>
 

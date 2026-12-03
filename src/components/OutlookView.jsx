@@ -23,7 +23,7 @@ export default function OutlookView({
     !model.comparisonProjection
   ) {
     return (
-      <section className="v3-view outlook-view">
+      <section className="main-view outlook-view">
         <MatchContext
           left={
             model.selectedPlayer
@@ -63,7 +63,7 @@ export default function OutlookView({
   }
 
   return (
-    <section className="v3-view outlook-view">
+    <section className="main-view outlook-view">
       <MatchContext
         left={
           model.selectedPlayer

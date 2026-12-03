@@ -12,7 +12,7 @@ function JourneyTimeline({
   summary,
 }) {
   return (
-    <section className={`v3-card archetype-journey-card archetype-journey-card--${side}`}>
+    <section className={`panel archetype-journey-card archetype-journey-card--${side}`}>
       <div className="archetype-journey-heading">
         <h3>{player.name}</h3>
       </div>
@@ -178,8 +178,8 @@ export function ArchetypeJourneyView({
         />
       </div>
 
-      <aside className="v3-card journey-read-card">
-        <div className="v3-card-title">
+      <aside className="panel journey-read-card">
+        <div className="panel-title">
           <h3>What changed</h3>
         </div>
 

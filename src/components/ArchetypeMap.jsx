@@ -210,8 +210,8 @@ export default function ArchetypeMap({
 
   return (
     <div className="visual-analytics-grid">
-      <section className="v3-card analytics-chart-card">
-        <div className="v3-card-title analytics-chart-title">
+      <section className="panel analytics-chart-card">
+        <div className="panel-title analytics-chart-title">
           <div>
 
             <h3>
@@ -471,8 +471,8 @@ export default function ArchetypeMap({
         </div>
       </section>
 
-      <aside className="v3-card archetype-insight-card">
-        <div className="v3-card-title">
+      <aside className="panel archetype-insight-card">
+        <div className="panel-title">
           <div>
 
             <h3>

@@ -12,7 +12,6 @@ export default function CustomWeights({
     >
       <div className="custom-weights-heading">
         <div>
-          <span>CUSTOM MODEL</span>
           <h2 id="custom-weights-title">
             Feature weights
           </h2>

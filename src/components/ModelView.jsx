@@ -1,6 +1,33 @@
+import { FEATURES } from "../config/modelConfig";
 import CustomWeights from "./CustomWeights";
 import MatchContext from "./MatchContext";
 import ModelControls from "./ModelControls";
+
+function WeightTable({ profile, weights }) {
+  const max = Math.max(...FEATURES.map((feature) => weights[feature.key] ?? 0), 1);
+
+  return (
+    <div className="weight-table">
+      <h4>{profile} weights</h4>
+      <table>
+        <tbody>
+          {FEATURES.map((feature) => {
+            const weight = weights[feature.key] ?? 0;
+            return (
+              <tr key={feature.key}>
+                <th scope="row">{feature.longLabel}</th>
+                <td className="weight-table-bar" aria-hidden="true">
+                  <span style={{ width: `${(weight / max) * 100}%` }} />
+                </td>
+                <td>{weight.toFixed(2)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function ModelView({
   model,
@@ -22,10 +49,7 @@ export default function ModelView({
       <div className="model-view-grid">
         <section className="v3-card model-controls-card">
           <div className="v3-card-title">
-            <div>
-              <span>MODEL SETTINGS</span>
-              <h3>Change what “similar” means</h3>
-            </div>
+            <h3>What counts as similar</h3>
           </div>
 
           <ModelControls
@@ -39,49 +63,51 @@ export default function ModelView({
             supportsPositions={model.supportsPositions}
           />
 
-          {model.profile === "Custom" && (
+          {model.profile === "Custom" ? (
             <CustomWeights
               weights={model.customWeights}
               onChange={model.changeCustomWeight}
               onReset={model.resetCustomWeights}
+            />
+          ) : (
+            <WeightTable
+              profile={model.profile}
+              weights={model.effectiveWeights}
             />
           )}
         </section>
 
         <aside className="v3-card model-guide-card">
           <div className="v3-card-title">
-            <div>
-              <span>MODEL GUIDE</span>
-              <h3>Which setting should I use?</h3>
-            </div>
+            <h3>What the settings do</h3>
           </div>
 
           <div className="model-guide-list">
             <article>
               <strong>Balanced</strong>
-              <p>Best default. Gives each of the ten statistical features equal weight.</p>
+              <p>Every stat counts the same. This is the default.</p>
             </article>
             <article>
               <strong>Scoring / Playmaking / Defense</strong>
-              <p>Use these when your question is specifically about one type of role.</p>
+              <p>Weight the stats for one kind of role more heavily.</p>
             </article>
             <article>
               <strong>Per Game</strong>
-              <p>Shows what the player actually produces in the box score.</p>
+              <p>Raw box-score production.</p>
             </article>
             <article>
               <strong>Per 36 / Per 100</strong>
-              <p>Helps separate production from minutes and pace.</p>
+              <p>Adjusts for minutes played and team pace, so bench players and starters compare more fairly.</p>
             </article>
             <article>
               <strong>Custom</strong>
-              <p>Use when you want to define your own version of similarity.</p>
+              <p>Set each weight yourself.</p>
             </article>
           </div>
 
           <div className="model-guide-warning">
-            These controls change statistical similarity only. The separate Outlook
-            forecast model is not affected by these settings.
+            These settings only change the similarity score. The Outlook
+            forecast does not use them.
           </div>
         </aside>
       </div>

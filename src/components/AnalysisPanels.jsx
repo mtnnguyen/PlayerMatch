@@ -1,11 +1,3 @@
-import {
-  Activity,
-  BarChart3,
-  Database,
-  Gauge,
-  Waves,
-} from "lucide-react";
-
 import { FEATURES } from "../config/modelConfig";
 
 import {
@@ -38,12 +30,9 @@ export function StatBattle({
       aria-labelledby="stat-battle-title"
     >
       <div className="analysis-heading">
-        <div>
-          <span>Head-to-head</span>
-          <h2 id="stat-battle-title">
-            Statistical battle
-          </h2>
-        </div>
+        <h2 id="stat-battle-title">
+          Stat by stat
+        </h2>
 
         <div
           className="analysis-player-labels"
@@ -167,9 +156,8 @@ export function StatBattle({
 
       <div className="percentile-key">
         <span>
-          Bars show league percentile, not raw value.
+          Bars show each player's percentile in the league pool, not the raw value.
         </span>
-        <span>Higher percentile →</span>
       </div>
     </section>
   );
@@ -181,12 +169,7 @@ export function CategoryEdge({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>League percentiles</span>
-          <h3>Category edge</h3>
-        </div>
-
-        <BarChart3 size={20} />
+        <h3>Category edge</h3>
       </div>
 
       <div className="category-list">
@@ -254,12 +237,7 @@ export function SimilarityDrivers({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Model contribution</span>
-          <h3>Why they match</h3>
-        </div>
-
-        <Gauge size={20} />
+        <h3>Why they match</h3>
       </div>
 
       <div className="driver-list">
@@ -270,9 +248,7 @@ export function SimilarityDrivers({
               key={driver.key}
             >
               <span className="driver-rank">
-                {String(
-                  index + 1
-                ).padStart(2, "0")}
+                {index + 1}
               </span>
 
               <div>
@@ -307,12 +283,7 @@ export function DifferencePanel({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Separation</span>
-          <h3>Biggest differences</h3>
-        </div>
-
-        <Activity size={20} />
+        <h3>Biggest differences</h3>
       </div>
 
       <div className="difference-list">
@@ -350,12 +321,7 @@ export function MatchStability({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Robustness check</span>
-          <h3>Match stability</h3>
-        </div>
-
-        <Waves size={20} />
+        <h3>Match stability</h3>
       </div>
 
       <div className="stability-list">
@@ -378,7 +344,7 @@ export function MatchStability({
             </div>
 
             <strong>
-              {item.score.toFixed(1)}%
+              {item.score.toFixed(1)}
             </strong>
           </div>
         ))}
@@ -388,8 +354,8 @@ export function MatchStability({
         <strong>{stability.label}</strong>
 
         <span>
-          {stability.range.toFixed(1)} point spread
-          across stat bases
+          The score moves {stability.range.toFixed(1)} points
+          between per game, per 36 and per 100.
         </span>
       </div>
     </section>
@@ -414,12 +380,7 @@ export function ModelDetails({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Model details</span>
-          <h3>Current configuration</h3>
-        </div>
-
-        <Database size={20} />
+        <h3>Current configuration</h3>
       </div>
 
       <dl className="model-detail-grid">

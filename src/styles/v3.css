@@ -298,7 +298,6 @@ body {
   color: white;
   background: #11161d;
   border: 1px solid #2b323c;
-  border-left: 4px solid var(--lime);
 }
 
 .match-context-player {
@@ -312,10 +311,12 @@ body {
   text-align: right;
 }
 
-.match-context-player > span {
-  color: #87909a;
-  font: 800 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  text-transform: uppercase;
+.match-context-player--left strong {
+  color: #9bb4ff;
+}
+
+.match-context-player--right strong {
+  color: #ffb08c;
 }
 
 .match-context-player strong {
@@ -336,8 +337,8 @@ body {
 
 .match-context-center strong {
   display: block;
-  color: var(--lime);
-  font-size: 20px;
+  color: var(--accent);
+  font: 500 20px var(--font-mono);
   line-height: 1;
 }
 
@@ -345,7 +346,7 @@ body {
   display: block;
   margin-top: 2px;
   color: #9da5af;
-  font: 700 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
 }
 
 .match-context-actions {

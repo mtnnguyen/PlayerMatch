@@ -80,16 +80,7 @@
 
   color: #949ca7;
 
-  font:
-    700 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 .analyst-facts strong {
@@ -137,31 +128,10 @@
   border-bottom: 1px solid var(--line);
 }
 
-.analysis-heading span,
-.analysis-card-title span {
-  display: block;
-  margin-bottom: 4px;
-
-  color: #666c74;
-
-  font:
-    900 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .analysis-heading h2 {
   margin: 0;
 
-  font-size: 22px;
-  letter-spacing: -0.04em;
+  font-size: 24px;
 }
 
 .analysis-player-labels {
@@ -336,14 +306,7 @@
 
   border-top: 1px solid var(--line);
 
-  font:
-    650 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font-size: 12px;
 }
 
 .model-analysis {
@@ -366,12 +329,7 @@
 .analysis-card-title h3 {
   margin: 0;
 
-  font-size: 17px;
-  letter-spacing: -0.03em;
-}
-
-.analysis-card-title > svg {
-  color: #666c74;
+  font-size: 20px;
 }
 
 .category-list {
@@ -503,15 +461,7 @@
 
 .driver-rank {
   color: #8d9299;
-
-  font:
-    900 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font-size: 12px;
 }
 
 .driver-row > div {
@@ -534,19 +484,8 @@
 .driver-score {
   justify-self: end;
 
-  padding: 5px 7px;
-
-  color: #0a0d11;
-  background: var(--lime);
-
-  font:
-    900 12px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  color: #1c2026;
+  font: 500 14px var(--font-mono);
 }
 
 .difference-list > div {
@@ -620,7 +559,7 @@
 .stability-track i {
   display: block;
   height: 100%;
-  background: var(--lime);
+  background: #4a5059;
 }
 
 .stability-summary {

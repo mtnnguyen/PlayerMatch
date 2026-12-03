@@ -1,6 +1,9 @@
 :root {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
   font-family:
-    Inter,
+    "IBM Plex Sans",
     ui-sans-serif,
     system-ui,
     -apple-system,
@@ -152,4 +155,10 @@ summary:focus-visible,
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }

@@ -1379,13 +1379,7 @@ body {
 .distribution-tick {
   fill: #747a82;
   font-size: 9px;
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font-family: var(--font-mono);
 }
 
 .scatter-axis-label {
@@ -2541,13 +2535,7 @@ body {
 .historical-axis-tick {
   fill: #747a82;
   font-size: 9px;
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font-family: var(--font-mono);
 }
 
 .historical-series,

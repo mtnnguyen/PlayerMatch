@@ -100,7 +100,7 @@ body {
   display: block;
   margin-bottom: 3px;
   color: #666c74;
-  font: 900 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font: 900 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -270,12 +270,12 @@ body {
 }
 
 .compact-match-copy strong {
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 .compact-match-copy small {
   color: #9ca4af;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .compact-match-score {
@@ -427,20 +427,20 @@ body {
 }
 
 .analysis-view .battle-value span {
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .analysis-view .battle-label strong {
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 .analysis-view .battle-label span {
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .analysis-view .percentile-key {
   padding: 7px 13px;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .analysis-view-rail {
@@ -473,7 +473,7 @@ body {
 
 .analysis-view-rail .analysis-card-title span,
 .analysis-view-rail .v3-card-title span {
-  font-size: 8.5px;
+  font-size: 12px;
 }
 
 .analysis-view-rail .driver-list,
@@ -495,7 +495,7 @@ body {
 .analysis-view-rail .difference-list span,
 .analysis-view-rail .stability-row > span,
 .analysis-view-rail .stability-row > strong {
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .analysis-view-rail .driver-row small {
@@ -523,7 +523,7 @@ body {
 
 .analysis-view-rail .stability-summary strong,
 .analysis-view-rail .stability-summary span {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* =========================================================
@@ -553,7 +553,7 @@ body {
   max-width: 650px;
   margin: 4px 0 0;
   color: #666c74;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -567,7 +567,7 @@ body {
   align-items: center;
   gap: 5px;
   color: #4d545c;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -583,7 +583,7 @@ body {
   background: white;
   border: 1px solid #bbb7ae;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -596,7 +596,7 @@ body {
   color: #6b7179;
   background: #ece9e1;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* Same columns as .friendly-profile-row so labels sit over their bands. */
@@ -645,18 +645,18 @@ body {
 }
 
 .friendly-feature strong {
-  font-size: 10.5px;
+  font-size: 13px;
 }
 
 .friendly-feature span,
 .friendly-read span {
   color: #777d85;
-  font-size: 8.5px;
+  font-size: 12px;
 }
 
 .friendly-read strong {
   color: #444a52;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .friendly-read--right {
@@ -731,7 +731,7 @@ body {
   align-items: center;
   gap: 5px;
   color: #555b63;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -858,16 +858,16 @@ body {
 }
 
 .model-controls-card .weight-control strong {
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .model-controls-card .weight-control small {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .model-controls-card .custom-weights-note {
   margin-top: 6px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .model-guide-card {
@@ -999,7 +999,7 @@ body {
 
   .v3-nav button {
     padding: 0 9px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .matchup-view-bottom,
@@ -1158,7 +1158,7 @@ body {
 .single-chart-selector > span {
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1177,7 +1177,7 @@ body {
   background: #ece9e1;
   border: 1px solid #c9c5bb;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -1205,7 +1205,7 @@ body {
   margin-bottom: 3px;
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1219,13 +1219,13 @@ body {
   display: block;
   margin-bottom: 4px;
   color: #22272d;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .visual-insight-card p {
   margin: 0;
   color: #343940;
-  font-size: 10.25px;
+  font-size: 13px;
   line-height: 1.38;
 }
 
@@ -1241,7 +1241,7 @@ body {
   padding: 7px 11px;
   color: #555b63;
   background: #ece9e1;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 .visual-advanced-detail summary {
@@ -1342,13 +1342,13 @@ body {
 .scatter-hover-readout strong {
   flex: 0 0 auto;
   color: white;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .scatter-hover-readout span {
   overflow: hidden;
   color: #aeb5bf;
-  font-size: 9.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1392,7 +1392,7 @@ body {
 }
 
 .distribution-player-label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -1411,7 +1411,7 @@ body {
   gap: 18px;
   color: #555b63;
   background: #ece9e1;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1451,7 +1451,7 @@ body {
   background: var(--lime);
   border-radius: 3px;
   font:
-    900 9px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1488,7 +1488,7 @@ body {
 .driver-chart-rank {
   color: #8a9097;
   font:
-    800 9px
+    800 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1504,13 +1504,13 @@ body {
 }
 
 .driver-chart-label strong {
-  font-size: 10.5px;
+  font-size: 13px;
 }
 
 .driver-chart-label span {
   overflow: hidden;
   color: #747a82;
-  font-size: 8.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1533,7 +1533,7 @@ body {
 
 .driver-chart-value {
   text-align: right;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .driver-chart-footer {
@@ -1541,7 +1541,7 @@ body {
   color: #5e646c;
   background: #ece9e1;
   border-top: 1px solid var(--line);
-  font-size: 9.25px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
@@ -1643,7 +1643,7 @@ body {
 .style-map-controls label > span {
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1661,7 +1661,7 @@ body {
   background: #ece9e1;
   border: 1px solid #c9c5bb;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -1675,7 +1675,7 @@ body {
   border: 1px solid #9fce20;
   border-radius: 3px;
   font:
-    900 9px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1771,13 +1771,13 @@ body {
 
 .style-map-hover strong {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .style-map-hover span {
   overflow: hidden;
   color: #aeb5bf;
-  font-size: 9.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1806,7 +1806,7 @@ body {
   margin-bottom: 3px;
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1820,13 +1820,13 @@ body {
   display: block;
   margin-bottom: 3px;
   color: #22272d;
-  font-size: 10.5px;
+  font-size: 13px;
 }
 
 .style-map-insight-card p {
   margin: 0;
   color: #343940;
-  font-size: 9.8px;
+  font-size: 12px;
   line-height: 1.33;
 }
 
@@ -1865,7 +1865,7 @@ body {
 .style-map-neighbors button > span {
   color: #858b92;
   font:
-    800 8px
+    800 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1876,14 +1876,14 @@ body {
 
 .style-map-neighbors button > strong {
   overflow: hidden;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .style-map-neighbors button > small {
   color: #727880;
-  font-size: 8px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -1942,7 +1942,7 @@ body {
 .archetype-controls label > span {
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1960,7 +1960,7 @@ body {
   background: #ece9e1;
   border: 1px solid #c9c5bb;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -1974,7 +1974,7 @@ body {
   border: 1px solid #9fce20;
   border-radius: 3px;
   font:
-    900 9px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -2087,13 +2087,13 @@ body {
 
 .archetype-map-hover strong {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .archetype-map-hover span {
   overflow: hidden;
   color: #aeb5bf;
-  font-size: 9.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2124,7 +2124,7 @@ body {
   margin-bottom: 3px;
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -2137,7 +2137,7 @@ body {
 .archetype-insight-card p {
   margin: 0;
   color: #343940;
-  font-size: 9.65px;
+  font-size: 12px;
   line-height: 1.32;
 }
 
@@ -2163,13 +2163,13 @@ body {
 }
 
 .archetype-traits strong {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .archetype-traits span {
   overflow: hidden;
   color: #747a82;
-  font-size: 8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2210,7 +2210,7 @@ body {
 .archetype-neighbors button > span {
   color: #858b92;
   font:
-    800 8px
+    800 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -2221,14 +2221,14 @@ body {
 
 .archetype-neighbors button > strong {
   overflow: hidden;
-  font-size: 8.8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .archetype-neighbors button > small {
   color: #727880;
-  font-size: 8px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -2240,7 +2240,7 @@ body {
   display: block;
   margin-bottom: 3px;
   color: #252a30;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 @media (max-width: 1220px) {
@@ -2354,7 +2354,7 @@ body {
   max-width: 610px;
   margin: 4px 0 0;
   color: #656b73;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -2366,7 +2366,7 @@ body {
 .historical-stat-select > span {
   color: #646a72;
   font:
-    900 8.5px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -2384,7 +2384,7 @@ body {
   background: #ece9e1;
   border: 1px solid #c9c5bb;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -2472,7 +2472,7 @@ body {
   padding: 0 10px;
   color: #565c64;
   background: #ece9e1;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2641,7 +2641,7 @@ body {
   margin-top: 8px;
   color: #646b73;
   font:
-    900 9px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -2661,7 +2661,7 @@ body {
 .history-missing p {
   margin: 0;
   color: #5e646c;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -2670,7 +2670,7 @@ body {
   color: #e7ebef;
   background: #11161d;
   border-left: 4px solid var(--lime);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* Five main nav items still fit on normal desktop; tighten slightly. */
@@ -3275,7 +3275,7 @@ body {
 .outlook-missing > span {
   color: #646b73;
   font:
-    900 9px
+    900 12px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -3296,7 +3296,7 @@ body {
   max-width: 600px;
   margin: 0;
   color: #5e646c;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -3311,7 +3311,7 @@ body {
   color: #e7ebef;
   background: #11161d;
   border-left: 4px solid var(--lime);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 /* Six main views: keep desktop nav compact. */
@@ -3322,7 +3322,7 @@ body {
 .v3-nav button {
   padding-left: 8px;
   padding-right: 8px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 @media (max-width: 1200px) {
@@ -3337,7 +3337,7 @@ body {
     gap: 4px;
     padding-left: 6px;
     padding-right: 6px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .v3-nav button svg {

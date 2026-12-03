@@ -112,7 +112,7 @@
 .stage-line small {
   color: #aab0ba;
   font:
-    800 11px
+    800 13px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -341,7 +341,7 @@
 
 .slot-search-menu small {
   color: #656b73;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .slot-search-empty {

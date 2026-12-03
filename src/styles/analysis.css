@@ -38,7 +38,7 @@
   color: var(--lime);
 
   font:
-    900 11px
+    900 13px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -211,7 +211,7 @@
   color: #747a82;
 
   font:
-    650 11px
+    650 13px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -478,7 +478,7 @@
 
 .driver-row small {
   color: #747980;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .driver-score {
@@ -580,7 +580,7 @@
 
 .stability-summary span {
   color: #656a72;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .model-detail-grid {
@@ -605,7 +605,7 @@
   color: #70757d;
 
   font:
-    700 11px
+    700 13px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -660,7 +660,7 @@
   background: #ebe8df;
 
   font:
-    650 11px
+    650 13px
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -671,5 +671,5 @@
 
 .weight-drawer strong {
   color: #20242a;
-  font-size: 11px;
+  font-size: 13px;
 }

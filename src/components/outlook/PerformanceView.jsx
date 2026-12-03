@@ -1,12 +1,6 @@
 import { useMemo, useState } from "react";
 
 import {
-  AlertTriangle,
-  BrainCircuit,
-  Target,
-} from "lucide-react";
-
-import {
   featureLabel,
   formatProjectionError,
   holdoutDiagnosticRead,
@@ -63,27 +57,14 @@ export function PerformanceView({
     <div className="model-performance-grid">
       <section className="v3-card performance-table-card">
         <div className="v3-card-title">
-          <div>
-            <span>
-              HELD-OUT BACKTEST
-            </span>
-
-            <h3>
-              Does the model beat a simple baseline?
-            </h3>
-          </div>
-
-          <Target
-            size={19}
-            aria-hidden="true"
-          />
+          <h3>Held-out season: model against persistence</h3>
         </div>
 
         <div className="performance-table-head">
-          <span>Target</span>
+          <span>Stat</span>
           <span>Selected model</span>
           <span>Model MAE</span>
-          <span>Baseline MAE</span>
+          <span>Persistence MAE</span>
           <span>Result</span>
         </div>
 
@@ -164,24 +145,9 @@ export function PerformanceView({
 
       <aside className="v3-card performance-read-card">
         <div className="v3-card-title">
-          <div>
-            <span>
-              MODEL CARD
-            </span>
-
-            <h3>
-              {
-                projectionMeta(
-                  activeTarget
-                ).label
-              }
-            </h3>
-          </div>
-
-          <BrainCircuit
-            size={19}
-            aria-hidden="true"
-          />
+          <h3>
+            {projectionMeta(activeTarget).label}
+          </h3>
         </div>
 
         <article className="performance-read-lead">
@@ -306,22 +272,6 @@ export function PerformanceView({
           </div>
         </article>
 
-        <article className="projection-read-warning">
-          <AlertTriangle
-            size={16}
-            aria-hidden="true"
-          />
-
-          <div>
-            <span>
-              Why this matters
-            </span>
-
-            <p>
-              A complicated model is not automatically better. If the baseline wins, PlayerMatch reports that result instead of presenting complexity as accuracy.
-            </p>
-          </div>
-        </article>
       </aside>
     </div>
   );

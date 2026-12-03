@@ -38,32 +38,12 @@
   color: white;
   background: #0b0e13;
 
-  border-bottom: 4px solid var(--lime);
-}
-
-.modal-header span {
-  display: block;
-  margin-bottom: 5px;
-
-  color: var(--lime);
-
-  font:
-    900 13px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-
-  text-transform: uppercase;
 }
 
 .modal-header h2 {
   margin: 0;
 
-  font-size: 24px;
-  letter-spacing: -0.04em;
+  font-size: 28px;
 }
 
 .modal-header button {
@@ -83,54 +63,25 @@
   cursor: pointer;
 }
 
-.method-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.method-body {
+  padding: 8px 28px 4px;
 }
 
-.method-grid article {
-  min-height: 160px;
-
-  display: grid;
-  grid-template-columns:
-    42px
-    1fr;
-
-  gap: 14px;
-
-  padding: 20px;
-
-  border-right: 1px solid var(--line);
+.method-body section {
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.method-grid article:nth-child(2n) {
-  border-right: 0;
+.method-body h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
 }
 
-.method-grid article > span {
-  color: var(--blue-text);
-
-  font:
-    900 12px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-}
-
-.method-grid strong {
-  font-size: 14px;
-}
-
-.method-grid p {
-  margin: 7px 0 0;
-
-  color: #555b63;
-
-  font-size: 13px;
+.method-body p {
+  max-width: 68ch;
+  margin: 0 0 10px;
+  color: #2c3137;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -141,7 +92,6 @@
   color: #4e545b;
   background: #e8e5dc;
 
-  border-left: 4px solid var(--orange);
 
   font-size: 13px;
   line-height: 1.55;

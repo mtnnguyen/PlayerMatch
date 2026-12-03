@@ -818,23 +818,6 @@
     flex-shrink: 0;
   }
 
-  .method-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .method-grid article {
-    grid-template-columns: 28px minmax(0, 1fr);
-    min-height: 0;
-    gap: 10px;
-    padding: 16px;
-    border-right: 0;
-  }
-
-  .method-grid p,
-  .method-warning {
-    font-size: 14px;
-  }
-
   .history-missing code,
   .outlook-missing code {
     max-width: 100%;

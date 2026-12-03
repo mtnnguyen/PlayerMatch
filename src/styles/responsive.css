@@ -251,14 +251,6 @@
     border-right: 0;
   }
 
-  .method-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .method-grid article,
-  .method-grid article:nth-child(2n) {
-    border-right: 0;
-  }
 }
 
 @media (max-width: 520px) {
@@ -345,7 +337,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
 
 @media (max-width: 1120px) {
   .visual-lab-grid {

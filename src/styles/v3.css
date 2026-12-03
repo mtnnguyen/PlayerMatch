@@ -1189,7 +1189,7 @@ body {
   min-height: 0;
   display: grid;
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: auto;
 }
@@ -1754,7 +1754,7 @@ body {
   min-height: 0;
   display: grid;
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: auto;
 }
@@ -2043,7 +2043,7 @@ body {
   min-height: 0;
   display: grid;
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: auto;
 }
@@ -2433,7 +2433,7 @@ body {
   min-height: 0;
   display: grid;
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: auto;
 }
@@ -2504,7 +2504,7 @@ body {
 
 .similarity-read-card {
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
 }
 
@@ -3131,7 +3131,7 @@ body {
   min-height: 0;
   display: grid;
   grid-template-rows: 58px;
-  grid-auto-rows: auto;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: auto;
 }

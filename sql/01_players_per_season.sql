@@ -1,4 +1,4 @@
--- How many eligible players (15+ games, 10+ minutes) each season has.
+-- Eligible players per season (15+ games, 10+ minutes).
 SELECT season, COUNT(*) AS players
 FROM player_seasons
 GROUP BY season

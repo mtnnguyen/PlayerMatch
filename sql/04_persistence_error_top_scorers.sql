@@ -1,6 +1,5 @@
--- The same persistence miss, but only for the top 10% of scorers.
--- Players are ranked by points in the season before the held-out one,
--- which is how the trainer defines its top-scorer group.
+-- Persistence MAE for the top 10% of scorers on the 2025-26 holdout.
+-- Ranked on source-season points to match the trainer's grouping.
 WITH holdout AS (
   SELECT
     this_season.pts AS source_pts,

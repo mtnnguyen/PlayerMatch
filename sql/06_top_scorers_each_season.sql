@@ -1,4 +1,4 @@
--- The top 10% of scorers in every season, with their rank that season.
+-- Top 10% of scorers each season.
 WITH ranked AS (
   SELECT
     player_id,

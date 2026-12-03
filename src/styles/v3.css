@@ -207,19 +207,13 @@ body {
   border-bottom-color: #2a3039;
 }
 
-.compact-matches-card .v3-card-title span {
-  color: var(--lime);
-}
-
 .compact-matches-card .v3-card-title h3 {
   color: white;
 }
 
-.compact-matches-card .v3-card-title > strong {
-  padding: 4px 6px;
-  color: #0a0d11;
-  background: var(--lime);
-  font: 900 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.compact-matches-card .v3-card-title > small {
+  color: #a3aab4;
+  font-size: 12px;
 }
 
 .compact-matches-list {
@@ -254,7 +248,7 @@ body {
 
 .compact-match-rank {
   color: #87909b;
-  font: 900 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
 }
 
 .compact-matches-list .player-portrait--search {
@@ -286,8 +280,8 @@ body {
 
 .compact-match-score {
   justify-self: end;
-  color: var(--lime);
-  font-size: 15px;
+  color: var(--accent);
+  font: 500 15px var(--font-mono);
 }
 
 /* =========================================================

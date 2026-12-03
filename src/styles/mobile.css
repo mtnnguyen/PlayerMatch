@@ -189,9 +189,7 @@
     font-size: 30px;
   }
 
-  .matchup-center .model-label,
-  .matchup-center .match-label,
-  .matchup-center .match-profile-label {
+  .matchup-center .model-label {
     grid-column: 2;
     margin: 0;
   }

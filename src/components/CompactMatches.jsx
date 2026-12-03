@@ -13,11 +13,8 @@ export default function CompactMatches({
   return (
     <section className="v3-card compact-matches-card">
       <div className="v3-card-title">
-        <div>
-          <span>PLAYER POOL</span>
-          <h3>Other close matches</h3>
-        </div>
-        <strong>{matches.length}</strong>
+        <h3>Other close matches</h3>
+        <small>of {matches.length} players</small>
       </div>
 
       <div className="compact-matches-list">
@@ -28,7 +25,7 @@ export default function CompactMatches({
             onClick={() => onSelect(player)}
           >
             <span className="compact-match-rank">
-              {String(index + 1).padStart(2, "0")}
+              {index + 1}
             </span>
             <PlayerPortrait player={player} variant="search" />
             <span className="compact-match-copy">

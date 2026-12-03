@@ -2,16 +2,8 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 
-import {
-  STAT_BASES,
-} from "../config/viewConfig";
-
 import PlayerPortrait from "./PlayerPortrait";
 import PlayerSearch from "./PlayerSearch";
-
-import {
-  similarityLabel,
-} from "../model/similarity";
 
 function PlayerSide({
   player,
@@ -35,12 +27,6 @@ function PlayerSide({
       )}
 
       <div className="stage-player-copy">
-        <span className="stage-kicker">
-          {isLeft
-            ? "Primary player"
-            : "Comparison"}
-        </span>
-
         <h1>{player.name}</h1>
 
         <p className="player-meta">
@@ -133,8 +119,6 @@ export default function MatchupStage({
   comparisonPlayer,
   selectedRole,
   comparisonRole,
-  profile,
-  statBasis,
   onSelectPrimary,
   onSelectComparison,
   onSwap,
@@ -174,7 +158,7 @@ export default function MatchupStage({
         aria-live="polite"
       >
         <span className="model-label">
-          Similarity score
+          Similarity
         </span>
 
         <div
@@ -194,22 +178,6 @@ export default function MatchupStage({
             <span>/100</span>
           </div>
         </div>
-
-        <strong className="match-label">
-          {similarityLabel(
-            similarity
-          )}
-        </strong>
-
-        <span className="match-profile-label">
-          {profile}
-          {" · "}
-          {
-            STAT_BASES[
-              statBasis
-            ].label
-          }
-        </span>
 
         <button
           type="button"

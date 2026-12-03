@@ -12,8 +12,6 @@ export default function MatchupView({ model }) {
         comparisonPlayer={model.comparisonPlayer}
         selectedRole={model.selectedRole}
         comparisonRole={model.comparisonRole}
-        profile={model.profile}
-        statBasis={model.statBasis}
         onSelectPrimary={model.selectPrimary}
         onSelectComparison={model.selectComparison}
         onSwap={model.swapPlayers}

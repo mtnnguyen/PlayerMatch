@@ -43,8 +43,8 @@ function ProjectionTable({
         <div>
           <h3>{projectionSeason} projections</h3>
           <p>
-            Pick a stat to see how far to trust it. The error column is the
-            size of 80% of past misses for that stat.
+            Pick a stat to see how far to trust it. The last column is how
+            close 80% of past forecasts for that stat came.
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@ function ProjectionTable({
               <th scope="colgroup" colSpan={2} className="projection-table-right">
                 {right.name}
               </th>
-              <th scope="col" rowSpan={2}>Typical error</th>
+              <th scope="col" rowSpan={2}>80% of misses within</th>
             </tr>
             <tr>
               <th scope="col">{sourceSeason}</th>

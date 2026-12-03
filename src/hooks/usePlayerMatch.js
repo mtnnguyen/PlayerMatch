@@ -596,7 +596,6 @@ export default function usePlayerMatch() {
             right: comparisonPlayer,
             similarity:
               comparisonPlayer.similarity ?? 0,
-            categories,
             drivers,
             differences,
             stability,
@@ -605,7 +604,6 @@ export default function usePlayerMatch() {
     [
       selectedPlayer,
       comparisonPlayer,
-      categories,
       drivers,
       differences,
       stability,

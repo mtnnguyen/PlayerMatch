@@ -314,32 +314,9 @@
     font-size: 12px;
   }
 
-  .decision-summary {
+  .decision-rows > div {
     grid-template-columns: minmax(0, 1fr);
-    padding: 12px;
-  }
-
-  .brief-grid {
-    grid-template-rows: none;
-    grid-auto-rows: auto;
-  }
-
-  .brief-item {
-    padding: 12px;
-  }
-
-  .brief-item span,
-  .decision-summary strong {
-    font-size: 11px;
-  }
-
-  .forecast-note {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .forecast-note svg {
-    flex-shrink: 0;
+    gap: 2px;
   }
 
   .compact-matches-list {
@@ -902,14 +879,6 @@
 @media (max-width: 600px) {
   .v3-nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .brief-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .brief-item {
-    border-right: 0;
   }
 
   .workbench-brand span {

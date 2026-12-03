@@ -125,6 +125,10 @@ function ProjectionRead({
   }
 
   const comparison = projectionComparisonRead(target, left, right, leftRow, rightRow);
+  const caution = topScorerCaution(evaluation, dataset, [
+    { player: left, projection: leftProjection },
+    { player: right, projection: rightProjection },
+  ]);
 
   return (
     <aside className="v3-card projection-read-card">
@@ -134,27 +138,14 @@ function ProjectionRead({
 
       <div className="projection-read-body">
         <p>
-          <strong>{comparison?.headline}</strong> {comparison?.detail}
-        </p>
-
-        <p>
-          80% of past misses for this stat were within{" "}
-          {formatProjectionError(target, leftRow.historicalErrorBand80)}.
+          <strong>{comparison?.headline}</strong>
         </p>
 
         <p>{backtestSentence(evaluation, holdoutSeason)}</p>
 
-        {[
-          [left, leftProjection],
-          [right, rightProjection],
-        ].map(([player, projection]) => {
-          const caution = topScorerCaution(evaluation, dataset, player, projection);
-          return caution ? (
-            <p key={player.id} className="projection-read-subgroup">
-              {caution}
-            </p>
-          ) : null;
-        })}
+        {caution && (
+          <p className="projection-read-subgroup">{caution}</p>
+        )}
 
         <p className="projection-read-caveat">
           The forecast uses past per-game production, age, minutes, games

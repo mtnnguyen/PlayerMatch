@@ -91,16 +91,21 @@ describe("topScorerCaution", () => {
   };
   const withPoints = (pts) => ({ projections: { pts: { current: pts } } });
 
-  test("names the losing slice for a top-10% scorer", () => {
-    expect(topScorerCaution(evaluation, dataset, { name: "A" }, withPoints(18))).toBe(
+  const entry = (name, pts) => ({ player: { name }, projection: withPoints(pts) });
+
+  test("names the losing slice once, even for two top scorers", () => {
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 18), entry("B", 10)])).toBe(
       "A is a top-10% scorer this season. In the held-out test, persistence beat Ridge on this stat for top-10% scorers: 2.318 against 2.456 average miss (33 players)."
+    );
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 18), entry("B", 19)])).toMatch(
+      /^A and B are both top-10% scorers this season\./
     );
   });
 
   test("stays quiet below the cutoff or when the model won the slice", () => {
-    expect(topScorerCaution(evaluation, dataset, { name: "A" }, withPoints(10))).toBeNull();
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 10)])).toBeNull();
     const won = structuredClone(evaluation);
     won.diagnostics.dimensions.scoringLevel.groups[0].maeImprovementPct = 5;
-    expect(topScorerCaution(won, dataset, { name: "A" }, withPoints(18))).toBeNull();
+    expect(topScorerCaution(won, dataset, [entry("A", 18)])).toBeNull();
   });
 });

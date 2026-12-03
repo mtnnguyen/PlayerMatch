@@ -36,8 +36,8 @@ describe("projection comparison wording", () => {
   });
 
   test("a small nonzero gap still includes the historical-error caveat", () => {
-    expect(compare(20, 21).headline).toContain(
-      "Right player has the higher point estimate, but the gap is smaller"
+    expect(compare(20, 21).headline).toBe(
+      "Right player projects higher by 1 PPG, which is smaller than the typical miss of ±2 PPG."
     );
   });
 });
@@ -45,7 +45,6 @@ describe("projection comparison wording", () => {
 import {
   formatProjectionValue, formatProjectionChange, formatProjectionError,
   formatProjectionErrorMagnitude, formatProjectionSignedError,
-  projectionErrorBadge, projectionDirectionCopy, playerProjectionStory,
 } from "../../src/model/projection";
 
 describe("unavailable projections", () => {
@@ -55,8 +54,6 @@ describe("unavailable projections", () => {
       formatProjectionErrorMagnitude, formatProjectionSignedError, formatProjectionError]) {
       expect(format("pts", value)).toBe("Unavailable");
     }
-    expect(projectionErrorBadge("pts", { historicalErrorBand80: value }).label).toBe("Error unavailable");
-    expect(projectionDirectionCopy({ projected: value, direction: "Increase" })).toBe("No projection");
     const comparison = projectionComparisonRead("pts", left, right,
       { projected: value }, { projected: 20 });
     expect(comparison.headline).toBe("Projection comparison unavailable.");
@@ -73,9 +70,6 @@ describe("unavailable projections", () => {
       { projected: 20 }, { projected: 25, historicalErrorBand80: 2 });
     expect(comparison.headline).toContain("Right player has the higher");
     expect(comparison.detail).toContain("Historical error is unavailable");
-  });
-  test("does not invent a stable story from missing changes", () => {
-    expect(playerProjectionStory("Player", { projections: { pts: { change: 1 } } })).toBeNull();
   });
 });
 

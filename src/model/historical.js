@@ -336,30 +336,12 @@ export function buildTrendRead({
     leftTrend &&
     rightTrend
   ) {
-    const gap =
-      Math.abs(
-        leftChange -
-        rightChange
-      );
+    const unit = feature.percentage ? " points" : "";
+    const signed = (value) =>
+      `${value > 0 ? "+" : ""}${value.toFixed(1)}${unit}`;
 
-    if (
-      gap <=
-      changeThreshold(
-        feature
-      )
-    ) {
-      comparison =
-        `The two players have moved in a broadly similar direction over the available seasons for this stat.`;
-    } else {
-      const leader =
-        leftChange >
-        rightChange
-          ? leftName
-          : rightName;
-
-      comparison =
-        `${leader} has shown the larger net increase in ${feature.longLabel.toLowerCase()} across the available historical sample.`;
-    }
+    comparison =
+      `Over these seasons ${leftName} changed by ${signed(leftChange)} and ${rightName} by ${signed(rightChange)}.`;
   } else {
     comparison =
       "A direct trend comparison is limited because one player has fewer eligible seasons in the dataset.";
@@ -378,7 +360,7 @@ export function buildTrendRead({
       ),
     comparison,
     caveat:
-      "This is descriptive trend analysis. Changes can reflect age, role, teammates, injuries, minutes, coaching and team context; they should not automatically be interpreted as player development caused by one factor.",
+      "Changes can come from age, role, teammates, injuries, minutes or coaching. The chart does not say which.",
   };
 }
 
@@ -481,28 +463,12 @@ export function summarizeSimilarityHistory(
         a.score - b.score
     )[0];
 
-  let trend =
-    "Similarity has been fairly stable.";
-
-  if (change >= 8) {
-    trend =
-      "The two players have become meaningfully more similar over the available seasons.";
-  } else if (
-    change <= -8
-  ) {
-    trend =
-      "The two players have become meaningfully less similar over the available seasons.";
-  } else if (
-    change >= 3
-  ) {
-    trend =
-      "The two players have become somewhat more similar.";
-  } else if (
-    change <= -3
-  ) {
-    trend =
-      "The two players have become somewhat less similar.";
-  }
+  const direction =
+    change >= 0.5 ? "rose" : change <= -0.5 ? "fell" : "held at";
+  const trend =
+    direction === "held at"
+      ? `Similarity held at about ${Math.round(latest.score)} from ${first.season} to ${latest.season}.`
+      : `Similarity ${direction} ${Math.abs(change).toFixed(0)} points, from ${Math.round(first.score)} in ${first.season} to ${Math.round(latest.score)} in ${latest.season}.`;
 
   const scoreRange =
     peak.score - low.score;

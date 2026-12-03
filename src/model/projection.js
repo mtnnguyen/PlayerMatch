@@ -165,26 +165,6 @@ export function formatProjectionError(
   return magnitude === "Unavailable" ? magnitude : `±${magnitude}`;
 }
 
-export function projectionErrorBadge(
-  target,
-  row
-) {
-  if (!row || projectionNumber(row.historicalErrorBand80) === null) {
-    return {
-      label: "Error unavailable",
-      tone: "neutral",
-    };
-  }
-
-  return {
-    label: `Hist. error ${formatProjectionError(
-      target,
-      row.historicalErrorBand80
-    )}`,
-    tone: "neutral",
-  };
-}
-
 export function projectionForPlayer(
   dataset,
   playerId
@@ -196,30 +176,6 @@ export function projectionForPlayer(
         playerId
     ) ?? null
   );
-}
-
-export function projectionDirectionCopy(
-  row
-) {
-  if (!row || projectionNumber(row.projected) === null) {
-    return "No projection";
-  }
-
-  if (
-    row.direction ===
-    "Increase"
-  ) {
-    return "Projected higher";
-  }
-
-  if (
-    row.direction ===
-    "Decrease"
-  ) {
-    return "Projected lower";
-  }
-
-  return "Projected stable";
 }
 
 export function featureLabel(
@@ -319,34 +275,18 @@ export function performanceRead(
     };
   }
 
-  let resultLabel = "Strong improvement";
-  let headline =
-    `${evaluation.selectedModel} produced a strong held-out improvement over the baseline.`;
-
-  if (improvement < 2) {
-    resultLabel = "Essentially tied";
-    headline =
-      `${evaluation.selectedModel} was only marginally better than the baseline.`;
-  } else if (improvement < 5) {
-    resultLabel = "Small improvement";
-    headline =
-      `${evaluation.selectedModel} produced a small held-out improvement over the baseline.`;
-  } else if (improvement < 10) {
-    resultLabel = "Meaningful improvement";
-    headline =
-      `${evaluation.selectedModel} produced a meaningful held-out improvement over the baseline.`;
-  }
+  const better = `${improvement.toFixed(1)}% better`;
 
   return {
     improvement,
-    resultLabel,
+    resultLabel: improvement < 2 ? "Essentially tied" : better,
     tone: improvement < 2 ? "neutral" : "win",
-    headline,
+    headline:
+      `${evaluation.selectedModel} beat persistence by ${improvement.toFixed(1)}% on the held-out season.`,
     detail:
-      `Holdout MAE improved by ${improvement.toFixed(1)}% relative to the persistence baseline. ` +
-      (improvement < 2
-        ? "Treat this as effectively tied rather than a major forecasting gain."
-        : "This is evidence of added predictive value on the held-out season, not a guarantee that the advantage will persist."),
+      improvement < 2
+        ? "That is close enough to call a tie."
+        : "One held-out season does not guarantee the gap will last.",
   };
 }
 
@@ -502,7 +442,7 @@ export function projectionComparisonRead(
   if (errorBand > 0 && gap < errorBand) {
     return {
       headline:
-        `${leader.name} has the higher point estimate, but the gap is smaller than the model's historical error-band magnitude.`,
+        `${leader.name} projects higher by ${formatProjectionErrorMagnitude(target, gap)}, which is smaller than the typical miss of ${formatProjectionError(target, errorBand)}.`,
       detail:
         `${detail} Historical 80th-percentile absolute error is ${formatProjectionError(
           target,
@@ -521,95 +461,6 @@ export function projectionComparisonRead(
   };
 }
 
-export function playerProjectionStory(
-  playerName,
-  projection
-) {
-  const rows =
-    projection?.projections;
-
-  if (!rows || ["usage", "pts", "ast", "tsPct"].some(
-    (target) => projectionNumber(rows[target]?.change) === null
-  )) {
-    return null;
-  }
-
-  const usage =
-    Number(
-      rows.usage?.change ?? 0
-    );
-
-  const scoring =
-    Number(
-      rows.pts?.change ?? 0
-    );
-
-  const playmaking =
-    Number(
-      rows.ast?.change ?? 0
-    );
-
-  const efficiency =
-    Number(
-      rows.tsPct?.change ?? 0
-    );
-
-  if (
-    usage >= 1 &&
-    efficiency <= -1
-  ) {
-    return {
-      headline:
-        `${playerName} projects toward a larger offensive role with some efficiency pressure.`,
-      watch:
-        "Watch whether the player can absorb added usage without the efficiency decline becoming larger than the model expects.",
-    };
-  }
-
-  if (
-    usage >= 1 &&
-    (scoring >= 1 ||
-      playmaking >= 0.5)
-  ) {
-    return {
-      headline:
-        `${playerName} projects toward modest offensive-role expansion.`,
-      watch:
-        "Watch usage, minutes and efficiency together. More volume is most valuable if efficiency remains stable.",
-    };
-  }
-
-  if (usage <= -1) {
-    return {
-      headline:
-        `${playerName} projects toward a somewhat smaller offensive role.`,
-      watch:
-        "Watch whether reduced usage reflects team context or an actual change in the player's role and production.",
-    };
-  }
-
-  if (
-    efficiency >= 1 &&
-    Math.abs(usage) < 1
-  ) {
-    return {
-      headline:
-        `${playerName} projects to keep a similar role with better scoring efficiency.`,
-      watch:
-        "Watch whether the efficiency improvement holds without a major change in usage.",
-    };
-  }
-
-  return {
-    headline:
-      `${playerName}'s projected offensive profile is broadly stable.`,
-    watch:
-      "The model does not see a large role-level change. Monitor minutes, usage and efficiency for evidence that the current profile is breaking in a new direction.",
-  };
-}
-
-// Mirrors the held-out "Top 10% scorers" slice, which ranks players by
-// source-season PTS within the projected sample.
 export function topScorerCaution(evaluation, dataset, entries) {
   const group = evaluation?.diagnostics?.dimensions?.scoringLevel?.groups?.find(
     (row) => row.key === "top"

@@ -1,5 +1,3 @@
-import { CircleHelp } from "lucide-react";
-
 const VIEWS = [
   ["matchup", "Matchup"],
   ["analysis", "Analysis"],
@@ -61,10 +59,8 @@ export default function Header({
             type="button"
             className="header-help"
             onClick={onOpenMethodology}
-            aria-label="Open model methodology"
-            title="How PlayerMatch works"
           >
-            <CircleHelp size={19} aria-hidden="true" />
+            How it works
           </button>
         </div>
       </header>

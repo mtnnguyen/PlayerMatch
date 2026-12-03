@@ -100,19 +100,16 @@
 }
 
 .header-help {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
   padding: 0;
-  color: #a5acb6;
+  color: #a3aab4;
   background: transparent;
-  border: 1px solid #3d444e;
-  border-radius: 3px;
+  border: 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .header-help:hover {
   color: white;
-  border-color: #78818d;
 }

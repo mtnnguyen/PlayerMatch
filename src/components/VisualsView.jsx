@@ -2,12 +2,6 @@ import {
   useState,
 } from "react";
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Lightbulb,
-} from "lucide-react";
-
 import ArchetypeMap from "./ArchetypeMap";
 import DistributionChart from "./DistributionChart";
 import LeagueProfile from "./LeagueProfile";
@@ -74,84 +68,21 @@ export default function VisualsView({
               right={
                 model.comparisonPlayer
               }
-              summary={
-                summary
-              }
             />
 
             <aside className="human-read-card v3-card">
               <div className="v3-card-title">
-                <div>
-                  <span>
-                    PLAIN-LANGUAGE READ
-                  </span>
-                  <h3>
-                    What should I take from this?
-                  </h3>
-                </div>
-
-                <Lightbulb
-                  size={19}
-                  aria-hidden="true"
-                />
+                <h3>What stands out</h3>
               </div>
 
-              <article>
-                <span>Overall</span>
-                <p>
-                  {summary?.headline}
+              <div className="human-read-body">
+                <p>{summary?.headline}</p>
+                <p>{summary?.difference}</p>
+                <p>{summary?.similarity}</p>
+                <p className="human-read-caveat">
+                  {summary?.caveat}
                 </p>
-              </article>
-
-              <article>
-                <span>
-                  Most important difference
-                </span>
-                <p>
-                  {summary?.difference}
-                </p>
-              </article>
-
-              <article>
-                <span>
-                  Where they look alike
-                </span>
-                <p>
-                  {summary?.similarity}
-                </p>
-              </article>
-
-              <article className="human-read-decision">
-                <CheckCircle2
-                  size={17}
-                  aria-hidden="true"
-                />
-
-                <div>
-                  <span>
-                    How to use this
-                  </span>
-                  <p>
-                    Use this view to understand the shape of each player's current profile, not to decide who is universally better.
-                  </p>
-                </div>
-              </article>
-
-              <article className="human-read-warning">
-                <AlertTriangle
-                  size={17}
-                  aria-hidden="true"
-                />
-
-                <div>
-                  <span>
-                    Do not overread it
-                  </span>
-                  <p>
-                    {summary?.caveat}
-                  </p>
-                </div>
-              </article>
+              </div>
             </aside>
           </div>
         )}

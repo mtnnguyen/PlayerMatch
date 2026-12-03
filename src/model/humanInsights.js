@@ -85,12 +85,14 @@ export function buildFriendlyProfileSummary(left, right, rows) {
 
   return {
     headline:
-      `${left.name} stands out most in ${leftHigh.longLabel.toLowerCase()}, while ${right.name} stands out most in ${rightHigh.longLabel.toLowerCase()}.`,
+      leftHigh.key === rightHigh.key
+        ? `Both players are furthest above average in ${leftHigh.longLabel.toLowerCase()}.`
+        : `${left.name} is furthest above average in ${leftHigh.longLabel.toLowerCase()}, ${right.name} in ${rightHigh.longLabel.toLowerCase()}.`,
     difference:
-      `${largestGap.longLabel} is the biggest league-relative difference between them.`,
+      `The biggest gap between them is ${largestGap.longLabel.toLowerCase()}.`,
     similarity:
-      `${closest.longLabel} is where their profiles look most alike relative to the league.`,
+      `They are closest in ${closest.longLabel.toLowerCase()}.`,
     caveat:
-      "This describes current statistical production relative to the player pool. It does not measure every part of defense, role, health, lineup fit or future development.",
+      "This is box-score production this season compared with the player pool. It leaves out most of defense, role, health and lineup fit.",
   };
 }

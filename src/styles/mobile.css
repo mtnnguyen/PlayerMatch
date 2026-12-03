@@ -603,8 +603,14 @@
   }
 
   .friendly-scale {
-    padding: 10px 4px;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 8px;
+    min-height: 32px;
     font-size: 10px;
+  }
+
+  .friendly-scale-labels {
+    grid-column: 2;
   }
 
   .friendly-profile-rows {
@@ -645,16 +651,6 @@
   .friendly-feature span,
   .friendly-read span {
     font-size: 11px;
-  }
-
-  .friendly-summary-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .friendly-summary-strip p {
-    padding: 12px;
-    border-right: 0;
-    border-bottom: 1px solid #303742;
   }
 
   .style-map-neighbors button,

@@ -1,10 +1,5 @@
 import { FEATURES } from "../config/modelConfig";
 
-import {
-  POOL_FILTERS,
-  STAT_BASES,
-} from "../config/viewConfig";
-
 import { percentile } from "../model/similarity";
 
 function display(feature, value) {
@@ -163,74 +158,6 @@ export function StatBattle({
   );
 }
 
-export function CategoryEdge({
-  categories,
-}) {
-  return (
-    <section className="analysis-card">
-      <div className="analysis-card-title">
-        <h3>Category edge</h3>
-      </div>
-
-      <div className="category-list">
-        {categories.map((category) => (
-          <div
-            className="category-row"
-            key={category.name}
-          >
-            <strong
-              className={
-                category.left >
-                category.right
-                  ? "edge-left"
-                  : ""
-              }
-            >
-              {category.left}
-            </strong>
-
-            <div>
-              <span>{category.name}</span>
-
-              <div
-                className="category-track"
-                aria-hidden="true"
-              >
-                <i />
-
-                <span
-                  className="category-left"
-                  style={{
-                    width: `${category.left}%`,
-                  }}
-                />
-
-                <span
-                  className="category-right"
-                  style={{
-                    width: `${category.right}%`,
-                  }}
-                />
-              </div>
-            </div>
-
-            <strong
-              className={
-                category.right >
-                category.left
-                  ? "edge-right"
-                  : ""
-              }
-            >
-              {category.right}
-            </strong>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function SimilarityDrivers({
   drivers,
 }) {
@@ -358,94 +285,6 @@ export function MatchStability({
           between per game, per 36 and per 100.
         </span>
       </div>
-    </section>
-  );
-}
-
-export function ModelDetails({
-  playerCount,
-  candidateCount,
-  profile,
-  statBasis,
-  poolFilter,
-  season,
-  weights,
-}) {
-  const poolLabel =
-    POOL_FILTERS.find(
-      (option) =>
-        option.key === poolFilter
-    )?.label ?? poolFilter;
-
-  return (
-    <section className="analysis-card">
-      <div className="analysis-card-title">
-        <h3>Current configuration</h3>
-      </div>
-
-      <dl className="model-detail-grid">
-        <div>
-          <dt>Algorithm</dt>
-          <dd>Weighted cosine</dd>
-        </div>
-
-        <div>
-          <dt>League pool</dt>
-          <dd>{playerCount}</dd>
-        </div>
-
-        <div>
-          <dt>Candidates</dt>
-          <dd>{candidateCount}</dd>
-        </div>
-
-        <div>
-          <dt>Features</dt>
-          <dd>{FEATURES.length}</dd>
-        </div>
-
-        <div>
-          <dt>Stat basis</dt>
-          <dd>
-            {STAT_BASES[statBasis].label}
-          </dd>
-        </div>
-
-        <div>
-          <dt>Comparison pool</dt>
-          <dd>{poolLabel}</dd>
-        </div>
-
-        <div>
-          <dt>Standardization</dt>
-          <dd>League z-score</dd>
-        </div>
-
-        <div>
-          <dt>Profile</dt>
-          <dd>{profile}</dd>
-        </div>
-
-        <div>
-          <dt>Season</dt>
-          <dd>{season ?? "—"}</dd>
-        </div>
-      </dl>
-
-      <details className="weight-drawer">
-        <summary>Feature weights</summary>
-
-        <div>
-          {FEATURES.map((feature) => (
-            <span key={feature.key}>
-              <strong>{feature.label}</strong>
-              {Number(
-                weights[feature.key] ?? 0
-              ).toFixed(2)}
-            </span>
-          ))}
-        </div>
-      </details>
     </section>
   );
 }

@@ -31,7 +31,6 @@ function WeightTable({ profile, weights }) {
 
 export default function ModelView({
   model,
-  statBasisLabel,
   onEditMatchup,
 }) {
   return (
@@ -40,8 +39,6 @@ export default function ModelView({
         left={model.selectedPlayer}
         right={model.comparisonPlayer}
         similarity={model.comparisonPlayer.similarity ?? 0}
-        profile={model.profile}
-        statBasisLabel={statBasisLabel}
         onSwap={model.swapPlayers}
         onEditMatchup={onEditMatchup}
       />

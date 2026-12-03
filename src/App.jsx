@@ -74,7 +74,6 @@ export default function App() {
         {activeView === "analysis" && (
           <AnalysisView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -82,7 +81,6 @@ export default function App() {
         {activeView === "visuals" && (
           <VisualsView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -90,7 +88,6 @@ export default function App() {
         {activeView === "trends" && (
           <TrendsView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -98,7 +95,6 @@ export default function App() {
         {activeView === "outlook" && (
           <OutlookView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -106,7 +102,6 @@ export default function App() {
         {activeView === "model" && (
           <ModelView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}

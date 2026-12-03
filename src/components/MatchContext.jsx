@@ -4,8 +4,6 @@ export default function MatchContext({
   left,
   right,
   similarity,
-  profile,
-  statBasisLabel,
   onSwap,
   onEditMatchup,
 }) {

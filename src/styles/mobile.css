@@ -720,10 +720,6 @@
     margin: 0;
   }
 
-  .weight-drawer > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .model-guide-list {
     display: block;
   }

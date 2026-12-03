@@ -20,13 +20,10 @@ import {
 } from "../model/similarity";
 
 import {
-  analystSummary,
   archetype,
-  categoryComparisons,
 } from "../model/insights";
 
 import {
-  buildZScoreInterpretation,
   buildZScoreProfile,
 } from "../model/analysisLab";
 
@@ -214,22 +211,6 @@ export default function usePlayerMatch() {
     stats,
   ]);
 
-  const categories = useMemo(
-    () =>
-      selectedPlayer && comparisonPlayer
-        ? categoryComparisons(
-            players,
-            selectedPlayer,
-            comparisonPlayer
-          )
-        : [],
-    [
-      players,
-      selectedPlayer,
-      comparisonPlayer,
-    ]
-  );
-
   const featureRows = useMemo(
     () =>
       selectedPlayer && comparisonPlayer
@@ -289,28 +270,6 @@ export default function usePlayerMatch() {
     [players, comparisonPlayer]
   );
 
-  const summary = useMemo(
-    () =>
-      selectedPlayer && comparisonPlayer
-        ? analystSummary(
-            selectedPlayer,
-            comparisonPlayer,
-            comparisonPlayer.similarity ?? 0,
-            categories,
-            profile,
-            drivers
-          )
-        : null,
-    [
-      selectedPlayer,
-      comparisonPlayer,
-      categories,
-      profile,
-      drivers,
-    ]
-  );
-
-
   const zScoreProfile = useMemo(
     () =>
       selectedPlayer && comparisonPlayer
@@ -326,23 +285,6 @@ export default function usePlayerMatch() {
       stats,
     ]
   );
-
-  const zScoreInterpretation = useMemo(
-    () =>
-      selectedPlayer && comparisonPlayer
-        ? buildZScoreInterpretation(
-            selectedPlayer,
-            comparisonPlayer,
-            zScoreProfile
-          )
-        : null,
-    [
-      selectedPlayer,
-      comparisonPlayer,
-      zScoreProfile,
-    ]
-  );
-
 
   const friendlyProfileSummary = useMemo(
     () =>
@@ -435,7 +377,6 @@ export default function usePlayerMatch() {
     comparisonPlayer,
     effectiveWeights,
   ]);
-
 
   const trendFeature =
     getHistoricalFeature(
@@ -558,7 +499,6 @@ export default function usePlayerMatch() {
         ),
       [similarityHistory]
     );
-
 
   const selectedProjection = useMemo(
     () =>
@@ -691,14 +631,11 @@ export default function usePlayerMatch() {
     selectedRole,
     comparisonRole,
 
-    categories,
     featureRows,
     drivers,
     differences,
-    summary,
     stability,
     zScoreProfile,
-    zScoreInterpretation,
     friendlyProfileSummary,
     decisionBrief,
 

@@ -9,7 +9,6 @@ import MatchContext from "./MatchContext";
 
 export default function AnalysisView({
   model,
-  statBasisLabel,
   onEditMatchup,
 }) {
   return (
@@ -18,8 +17,6 @@ export default function AnalysisView({
         left={model.selectedPlayer}
         right={model.comparisonPlayer}
         similarity={model.comparisonPlayer.similarity ?? 0}
-        profile={model.profile}
-        statBasisLabel={statBasisLabel}
         onSwap={model.swapPlayers}
         onEditMatchup={onEditMatchup}
       />

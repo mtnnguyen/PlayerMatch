@@ -8,7 +8,6 @@ import { ProjectionView } from "./outlook/ProjectionView";
 
 export default function OutlookView({
   model,
-  statBasisLabel,
   onEditMatchup,
 }) {
   const [
@@ -34,12 +33,6 @@ export default function OutlookView({
           similarity={
             model.comparisonPlayer
               .similarity ?? 0
-          }
-          profile={
-            model.profile
-          }
-          statBasisLabel={
-            statBasisLabel
           }
           onSwap={
             model.swapPlayers
@@ -74,12 +67,6 @@ export default function OutlookView({
         similarity={
           model.comparisonPlayer
             .similarity ?? 0
-        }
-        profile={
-          model.profile
-        }
-        statBasisLabel={
-          statBasisLabel
         }
         onSwap={
           model.swapPlayers

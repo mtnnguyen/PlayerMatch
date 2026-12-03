@@ -13,7 +13,6 @@ import VisualSwitcher from "./VisualSwitcher";
 
 export default function VisualsView({
   model,
-  statBasisLabel,
   onEditMatchup,
 }) {
   const [
@@ -32,10 +31,6 @@ export default function VisualsView({
         similarity={
           model.comparisonPlayer
             .similarity ?? 0
-        }
-        profile={model.profile}
-        statBasisLabel={
-          statBasisLabel
         }
         onSwap={
           model.swapPlayers

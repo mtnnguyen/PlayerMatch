@@ -96,7 +96,6 @@ function HistoryMissing({
 
 export default function TrendsView({
   model,
-  statBasisLabel,
   onEditMatchup,
 }) {
   const [
@@ -118,10 +117,6 @@ export default function TrendsView({
           similarity={
             model.comparisonPlayer
               .similarity ?? 0
-          }
-          profile={model.profile}
-          statBasisLabel={
-            statBasisLabel
           }
           onSwap={
             model.swapPlayers
@@ -163,10 +158,6 @@ export default function TrendsView({
         similarity={
           model.comparisonPlayer
             .similarity ?? 0
-        }
-        profile={model.profile}
-        statBasisLabel={
-          statBasisLabel
         }
         onSwap={
           model.swapPlayers

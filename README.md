@@ -50,6 +50,8 @@ Next, I want to train a better model for predicting players' future stats.
 
 Stats come from the NBA Stats API through `nba_api`. A player is eligible with at least 15 regular-season games and 10 minutes per game. The 2025-26 pool has 420 players, and the six seasons give 1,651 season-to-season transitions for training. The build writes `public/players.json`, `public/player_history.json` and `public/projections.json`.
 
+To check the baseline side of the result without Python's trainer, `scripts/build_sqlite.py` loads the season history into SQLite, and the queries in [`sql/`](sql/README.md) recompute the 1,651 transitions and persistence's held-out error (2.843 PPG overall, 2.318 TS points for top scorers) straight from the raw rows. A test checks that both agree.
+
 ## Run it locally
 
 ```powershell

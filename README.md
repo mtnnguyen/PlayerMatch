@@ -5,7 +5,7 @@
 
 The question behind PlayerMatch is simple: if you want to predict an NBA player's next season, does a trained model beat just assuming next season looks like this one? On a held-out 2025-26 season, Ridge regression beat that persistence baseline on all five stats I forecast, but only by 1.7% to 10.9%. Gradient boosting never did well enough to justify its extra complexity. For the top 10% of scorers, persistence was more accurate than Ridge on true shooting percentage and on rebounds.
 
-TODO (Martin): one or two sentences on why you wanted to build this.
+I built this to understand the NBA better, and what players are actually capable of.
 
 ## What is in the app
 
@@ -44,7 +44,7 @@ There are two exceptions. Among the 33 players who were in the top 10% of scorer
 
 This is one season and a small group, so it describes what happened rather than proving why. The [case study](docs/CASE_STUDY.md) goes through it, including the survivorship bias created by the eligibility filter.
 
-TODO (Martin): what you would change or try next.
+Next, I want to train a better model for predicting players' future stats.
 
 ## Data
 

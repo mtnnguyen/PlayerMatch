@@ -1,11 +1,5 @@
 import { useState } from "react";
 
-import {
-  History,
-  Sparkles,
-  Target,
-} from "lucide-react";
-
 import MatchContext from "./MatchContext";
 import { ArchetypeJourneyView } from "./outlook/ArchetypeJourney";
 import { OutlookHistoryState, OutlookMissing } from "./outlook/OutlookStates";
@@ -100,23 +94,6 @@ export default function OutlookView({
         aria-label="Outlook views"
       >
         <div>
-          <span>
-            PREDICTIVE ANALYTICS
-          </span>
-
-          <strong>
-            Projection season{" "}
-            {
-              model
-                .projectionDataset
-                .meta
-                ?.projectionSeason
-            }
-            {" · "}forecast model is separate from the similarity profile
-          </strong>
-        </div>
-
-        <div>
           <button
             type="button"
             className={
@@ -131,10 +108,6 @@ export default function OutlookView({
               )
             }
           >
-            <Sparkles
-              size={15}
-              aria-hidden="true"
-            />
             Projection
           </button>
 
@@ -153,10 +126,6 @@ export default function OutlookView({
               );
             }}
           >
-            <History
-              size={15}
-              aria-hidden="true"
-            />
             Archetype journey
           </button>
 
@@ -174,10 +143,6 @@ export default function OutlookView({
               )
             }
           >
-            <Target
-              size={15}
-              aria-hidden="true"
-            />
             Model performance
           </button>
         </div>

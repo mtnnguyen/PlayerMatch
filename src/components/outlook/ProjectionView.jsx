@@ -1,201 +1,106 @@
 import { useState } from "react";
 
 import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  Sparkles,
-  TrendingDown,
-  TrendingUp,
-} from "lucide-react";
-
-import {
   formatProjectionError,
   formatProjectionValue,
   performanceRead,
-  playerProjectionStory,
   PROJECTION_TARGETS,
   projectionComparisonRead,
-  projectionDirectionCopy,
-  projectionErrorBadge,
   projectionMeta,
 } from "../../model/projection";
 
-function DirectionIcon({
-  direction,
-}) {
-  if (direction === "Increase") {
-    return (
-      <TrendingUp
-        size={15}
-        aria-hidden="true"
-      />
-    );
+function backtestSentence(evaluation, holdoutSeason) {
+  const selected = evaluation?.holdout?.selected;
+  const baseline = evaluation?.holdout?.baseline;
+
+  if (!selected || !baseline || evaluation.selectedModel === "Baseline") {
+    return performanceRead(evaluation)?.headline ?? null;
   }
 
-  if (direction === "Decrease") {
-    return (
-      <TrendingDown
-        size={15}
-        aria-hidden="true"
-      />
-    );
-  }
+  const change = ((baseline.mae - selected.mae) / baseline.mae) * 100;
+  const direction = change >= 0 ? "better" : "worse";
 
   return (
-    <Activity
-      size={15}
-      aria-hidden="true"
-    />
+    `On the held-out ${holdoutSeason} season, ${evaluation.selectedModel} missed by ` +
+    `${selected.mae.toFixed(3)} on average, against ${baseline.mae.toFixed(3)} for ` +
+    `persistence (${Math.abs(change).toFixed(1)}% ${direction}, ${selected.sampleCount} players).`
   );
 }
 
-function ProjectionMetric({
-  target,
-  row,
-  evaluation,
-  active,
-  onSelect,
-}) {
-  const meta =
-    projectionMeta(target);
-
-  const errorBadge =
-    projectionErrorBadge(
-      target,
-      row
-    );
-
-  return (
-    <button
-      type="button"
-      className={`projection-metric ${
-        active
-          ? "active"
-          : ""
-      }`}
-      onClick={onSelect}
-    >
-      <div className="projection-metric-label">
-        <span>
-          {meta.shortLabel}
-        </span>
-
-        <small>
-          {meta.label}
-        </small>
-      </div>
-
-      <div className="projection-metric-values">
-        <strong>
-          {formatProjectionValue(
-            target,
-            row.current
-          )}
-        </strong>
-
-        <ArrowRight
-          size={13}
-          aria-hidden="true"
-        />
-
-        <strong>
-          {formatProjectionValue(
-            target,
-            row.projected
-          )}
-        </strong>
-      </div>
-
-      <div className="projection-metric-footer">
-        <span
-          className={`projection-direction projection-direction--${row.direction.toLowerCase()}`}
-        >
-          <DirectionIcon
-            direction={
-              row.direction
-            }
-          />
-
-          {projectionDirectionCopy(
-            row
-          )}
-        </span>
-
-        <span
-          className={`projection-error projection-error--${errorBadge.tone}`}
-        >
-          {errorBadge.label}
-        </span>
-      </div>
-    </button>
-  );
-}
-
-function PlayerProjectionPanel({
-  title,
-  player,
-  projection,
-  evaluation,
+function ProjectionTable({
+  left,
+  right,
+  leftProjection,
+  rightProjection,
+  sourceSeason,
+  projectionSeason,
   activeTarget,
   onTargetChange,
 }) {
   return (
-    <section className="v3-card player-projection-panel">
-      <div className="player-projection-heading">
+    <section className="v3-card projection-table-card">
+      <div className="v3-card-title">
         <div>
-          <span>{title}</span>
-          <h3>{player.name}</h3>
-          <small>
-            {player.team}
-            {player.position
-              ? ` · ${player.position}`
-              : ""}
-          </small>
-        </div>
-
-        <div>
-          <span>
-            {
-              projection
-                .projectionSeason
-            }
-          </span>
-          <strong>
-            Per-game outlook
-          </strong>
+          <h3>{projectionSeason} projections</h3>
+          <p>
+            Pick a stat to see how far to trust it. The error column is the
+            size of 80% of past misses for that stat.
+          </p>
         </div>
       </div>
 
-      <div className="projection-metric-grid">
-        {PROJECTION_TARGETS.map(
-          (target) => (
-            <ProjectionMetric
-              key={target}
-              target={target}
-              row={
-                projection
-                  .projections[
-                  target
-                ]
-              }
-              evaluation={
-                evaluation[
-                  target
-                ]
-              }
-              active={
-                activeTarget ===
-                target
-              }
-              onSelect={() =>
-                onTargetChange(
-                  target
-                )
-              }
-            />
-          )
-        )}
+      <div className="projection-table-wrap">
+        <table className="projection-table">
+          <thead>
+            <tr>
+              <th scope="col" rowSpan={2}>Stat</th>
+              <th scope="colgroup" colSpan={2} className="projection-table-left">
+                {left.name}
+              </th>
+              <th scope="colgroup" colSpan={2} className="projection-table-right">
+                {right.name}
+              </th>
+              <th scope="col" rowSpan={2}>Typical error</th>
+            </tr>
+            <tr>
+              <th scope="col">{sourceSeason}</th>
+              <th scope="col">{projectionSeason}</th>
+              <th scope="col">{sourceSeason}</th>
+              <th scope="col">{projectionSeason}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {PROJECTION_TARGETS.map((target) => {
+              const leftRow = leftProjection.projections[target];
+              const rightRow = rightProjection.projections[target];
+              const active = target === activeTarget;
+
+              return (
+                <tr key={target} className={active ? "active" : ""}>
+                  <th scope="row">
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onTargetChange(target)}
+                    >
+                      {projectionMeta(target).label}
+                    </button>
+                  </th>
+                  <td>{formatProjectionValue(target, leftRow.current)}</td>
+                  <td className="projection-table-projected">
+                    {formatProjectionValue(target, leftRow.projected)}
+                  </td>
+                  <td>{formatProjectionValue(target, rightRow.current)}</td>
+                  <td className="projection-table-projected">
+                    {formatProjectionValue(target, rightRow.projected)}
+                  </td>
+                  <td>{formatProjectionError(target, leftRow.historicalErrorBand80)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </section>
   );
@@ -208,243 +113,70 @@ function ProjectionRead({
   leftProjection,
   rightProjection,
   evaluation,
+  holdoutSeason,
 }) {
-  const meta =
-    projectionMeta(target);
+  const leftRow = leftProjection?.projections?.[target];
+  const rightRow = rightProjection?.projections?.[target];
 
-  const leftRow =
-    leftProjection
-      ?.projections?.[
-      target
-    ];
-
-  const rightRow =
-    rightProjection
-      ?.projections?.[
-      target
-    ];
-
-  const performance =
-    performanceRead(
-      evaluation
-    );
-
-  const leftStory =
-    playerProjectionStory(
-      left.name,
-      leftProjection
-    );
-
-  const rightStory =
-    playerProjectionStory(
-      right.name,
-      rightProjection
-    );
-
-  if (
-    !leftRow ||
-    !rightRow
-  ) {
+  if (!leftRow || !rightRow) {
     return null;
   }
 
-  const comparisonRead =
-    projectionComparisonRead(
-      target,
-      left,
-      right,
-      leftRow,
-      rightRow
-    );
+  const comparison = projectionComparisonRead(target, left, right, leftRow, rightRow);
 
   return (
     <aside className="v3-card projection-read-card">
       <div className="v3-card-title">
-        <div>
-          <span>
-            PROJECTION READ
-          </span>
-
-          <h3>
-            {meta.label}
-          </h3>
-        </div>
-
-        <Sparkles
-          size={19}
-          aria-hidden="true"
-        />
+        <h3>{projectionMeta(target).label}</h3>
       </div>
 
-      <article className="projection-read-lead">
-        <span>
-          Point-estimate comparison
-        </span>
-
-        <strong>
-          {comparisonRead?.headline}
-        </strong>
-
+      <div className="projection-read-body">
         <p>
-          {comparisonRead?.detail}
-        </p>
-      </article>
-
-      <article>
-        <span>
-          Planning signal
-        </span>
-
-        <p>
-          {leftStory?.headline}
-          {" "}
-          {rightStory?.headline}
+          <strong>{comparison?.headline}</strong> {comparison?.detail}
         </p>
 
-        <small className="projection-watch-note">
-          Watch: {leftStory?.watch}
-        </small>
-      </article>
-
-      <article>
-        <span>
-          Historical error band
-        </span>
-
         <p>
-          The selected model's historical 80th-percentile absolute error is about{" "}
-          <strong>
-            {formatProjectionError(
-              target,
-              leftRow.historicalErrorBand80
-            )}
-          </strong>
-          {" "}for this target.
+          80% of past misses for this stat were within{" "}
+          {formatProjectionError(target, leftRow.historicalErrorBand80)}.
         </p>
-      </article>
 
-      <article>
-        <span>
-          Backtest check
-        </span>
+        <p>{backtestSentence(evaluation, holdoutSeason)}</p>
 
-        <strong>
-          {
-            performance
-              ?.headline
-          }
-        </strong>
-
-        <p>
-          {
-            performance
-              ?.detail
-          }
+        <p className="projection-read-caveat">
+          The forecast uses past per-game production, age, minutes, games
+          played and recent changes. The similarity settings do not affect it,
+          and it does not know about injuries, trades or role changes.
         </p>
-      </article>
-
-      <article>
-        <span>
-          Model scope
-        </span>
-
-        <p>
-          These projections use historical per-game production, age, minutes, games played and recent changes. The Balanced / Scoring / Defense similarity profile does not change the forecast.
-        </p>
-      </article>
-
-      <article className="projection-read-warning">
-        <AlertTriangle
-          size={16}
-          aria-hidden="true"
-        />
-
-        <div>
-          <span>
-            Decision caution
-          </span>
-
-          <p>
-            Treat the projection as a model estimate, not a guaranteed outcome. Role changes, injuries, trades, coaching and lineup context are not directly modelled.
-          </p>
-        </div>
-      </article>
+      </div>
     </aside>
   );
 }
 
-export function ProjectionView({
-  model,
-}) {
-  const [
-    activeTarget,
-    setActiveTarget,
-  ] = useState("pts");
+export function ProjectionView({ model }) {
+  const [activeTarget, setActiveTarget] = useState("pts");
+  const meta = model.projectionDataset.meta ?? {};
 
   return (
     <div className="outlook-projection-grid">
-      <div className="outlook-player-stack">
-        <PlayerProjectionPanel
-          title="Primary player"
-          player={
-            model.selectedPlayer
-          }
-          projection={
-            model.selectedProjection
-          }
-          evaluation={
-            model.projectionDataset
-              .evaluation
-          }
-          activeTarget={
-            activeTarget
-          }
-          onTargetChange={
-            setActiveTarget
-          }
-        />
-
-        <PlayerProjectionPanel
-          title="Comparison player"
-          player={
-            model.comparisonPlayer
-          }
-          projection={
-            model.comparisonProjection
-          }
-          evaluation={
-            model.projectionDataset
-              .evaluation
-          }
-          activeTarget={
-            activeTarget
-          }
-          onTargetChange={
-            setActiveTarget
-          }
-        />
-      </div>
+      <ProjectionTable
+        left={model.selectedPlayer}
+        right={model.comparisonPlayer}
+        leftProjection={model.selectedProjection}
+        rightProjection={model.comparisonProjection}
+        sourceSeason={meta.sourceSeason}
+        projectionSeason={meta.projectionSeason}
+        activeTarget={activeTarget}
+        onTargetChange={setActiveTarget}
+      />
 
       <ProjectionRead
         target={activeTarget}
-        left={
-          model.selectedPlayer
-        }
-        right={
-          model.comparisonPlayer
-        }
-        leftProjection={
-          model.selectedProjection
-        }
-        rightProjection={
-          model.comparisonProjection
-        }
-        evaluation={
-          model.projectionDataset
-            .evaluation[
-            activeTarget
-          ]
-        }
+        left={model.selectedPlayer}
+        right={model.comparisonPlayer}
+        leftProjection={model.selectedProjection}
+        rightProjection={model.comparisonProjection}
+        evaluation={model.projectionDataset.evaluation[activeTarget]}
+        holdoutSeason={meta.holdoutSeason}
       />
     </div>
   );

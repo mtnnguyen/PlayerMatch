@@ -257,7 +257,6 @@
   .outlook-projection-grid,
   .outlook-journey-grid,
   .model-performance-grid,
-  .outlook-player-stack,
   .outlook-journey-stack {
     height: auto;
     min-height: 0;
@@ -731,39 +730,13 @@
 
   /* Outlook */
 
-  .player-projection-heading {
-    min-height: 72px;
-    padding: 12px;
+  .projection-table {
+    font-size: 13px;
   }
 
-  .player-projection-heading h3 {
-    white-space: normal;
-    font-size: 18px;
-    line-height: 1.2;
-  }
-
-  .projection-metric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .projection-metric {
-    min-height: 134px;
-    padding: 12px;
-    border-bottom: 1px solid #ddd9d1;
-  }
-
-  .projection-metric:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .projection-metric-values strong {
-    font-size: 22px;
-  }
-
-  .projection-direction,
-  .projection-error,
-  .projection-watch-note {
-    font-size: 11px;
+  .projection-table th,
+  .projection-table td {
+    padding: 10px 6px;
   }
 
   .archetype-journey-line {

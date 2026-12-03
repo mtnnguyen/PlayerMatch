@@ -7,6 +7,7 @@ import {
   PROJECTION_TARGETS,
   projectionComparisonRead,
   projectionMeta,
+  topScorerCaution,
 } from "../../model/projection";
 
 function backtestSentence(evaluation, holdoutSeason) {
@@ -114,6 +115,7 @@ function ProjectionRead({
   rightProjection,
   evaluation,
   holdoutSeason,
+  dataset,
 }) {
   const leftRow = leftProjection?.projections?.[target];
   const rightRow = rightProjection?.projections?.[target];
@@ -141,6 +143,18 @@ function ProjectionRead({
         </p>
 
         <p>{backtestSentence(evaluation, holdoutSeason)}</p>
+
+        {[
+          [left, leftProjection],
+          [right, rightProjection],
+        ].map(([player, projection]) => {
+          const caution = topScorerCaution(evaluation, dataset, player, projection);
+          return caution ? (
+            <p key={player.id} className="projection-read-subgroup">
+              {caution}
+            </p>
+          ) : null;
+        })}
 
         <p className="projection-read-caveat">
           The forecast uses past per-game production, age, minutes, games
@@ -177,6 +191,7 @@ export function ProjectionView({ model }) {
         rightProjection={model.comparisonProjection}
         evaluation={model.projectionDataset.evaluation[activeTarget]}
         holdoutSeason={meta.holdoutSeason}
+        dataset={model.projectionDataset}
       />
     </div>
   );

@@ -607,3 +607,38 @@ export function playerProjectionStory(
       "The model does not see a large role-level change. Monitor minutes, usage and efficiency for evidence that the current profile is breaking in a new direction.",
   };
 }
+
+// Mirrors the held-out "Top 10% scorers" slice, which ranks players by
+// source-season PTS within the projected sample.
+export function topScorerCaution(evaluation, dataset, player, projection) {
+  const group = evaluation?.diagnostics?.dimensions?.scoringLevel?.groups?.find(
+    (row) => row.key === "top"
+  );
+  const points = Number(projection?.projections?.pts?.current);
+
+  if (!group || !(group.maeImprovementPct < 0) || !Number.isFinite(points)) {
+    return null;
+  }
+
+  const pool = (dataset?.players ?? [])
+    .map((row) => Number(row.projections?.pts?.current))
+    .filter(Number.isFinite)
+    .sort((a, b) => b - a);
+
+  if (!pool.length) {
+    return null;
+  }
+
+  const cutoff = pool[Math.max(0, Math.ceil(pool.length * 0.1) - 1)];
+
+  if (points < cutoff) {
+    return null;
+  }
+
+  return (
+    `${player.name} is a top-10% scorer this season. In the held-out test, ` +
+    `persistence beat ${evaluation.selectedModel} on this stat for top-10% scorers: ` +
+    `${group.baselineMAE.toFixed(3)} against ${group.selectedMAE.toFixed(3)} ` +
+    `average miss (${group.sampleCount} players).`
+  );
+}

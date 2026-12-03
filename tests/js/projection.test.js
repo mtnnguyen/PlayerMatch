@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { projectionComparisonRead } from "../../src/model/projection";
+import { projectionComparisonRead, topScorerCaution } from "../../src/model/projection";
 
 const left = { name: "Left player" };
 const right = { name: "Right player" };
@@ -76,5 +76,31 @@ describe("unavailable projections", () => {
   });
   test("does not invent a stable story from missing changes", () => {
     expect(playerProjectionStory("Player", { projections: { pts: { change: 1 } } })).toBeNull();
+  });
+});
+
+describe("topScorerCaution", () => {
+  const evaluation = {
+    selectedModel: "Ridge",
+    diagnostics: { dimensions: { scoringLevel: { groups: [
+      { key: "top", sampleCount: 33, selectedMAE: 2.456, baselineMAE: 2.318, maeImprovementPct: -6 },
+    ] } } },
+  };
+  const dataset = {
+    players: Array.from({ length: 20 }, (_, i) => ({ projections: { pts: { current: i } } })),
+  };
+  const withPoints = (pts) => ({ projections: { pts: { current: pts } } });
+
+  test("names the losing slice for a top-10% scorer", () => {
+    expect(topScorerCaution(evaluation, dataset, { name: "A" }, withPoints(18))).toBe(
+      "A is a top-10% scorer this season. In the held-out test, persistence beat Ridge on this stat for top-10% scorers: 2.318 against 2.456 average miss (33 players)."
+    );
+  });
+
+  test("stays quiet below the cutoff or when the model won the slice", () => {
+    expect(topScorerCaution(evaluation, dataset, { name: "A" }, withPoints(10))).toBeNull();
+    const won = structuredClone(evaluation);
+    won.diagnostics.dimensions.scoringLevel.groups[0].maeImprovementPct = 5;
+    expect(topScorerCaution(won, dataset, { name: "A" }, withPoints(18))).toBeNull();
   });
 });

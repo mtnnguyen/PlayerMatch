@@ -2942,6 +2942,12 @@ body {
   line-height: 1.55;
 }
 
+.projection-read-body .projection-read-subgroup {
+  padding: 10px 12px;
+  background: #f1e7e0;
+  border-left: 3px solid var(--orange-text);
+}
+
 .projection-read-body .projection-read-caveat {
   margin-top: 20px;
   padding-top: 12px;

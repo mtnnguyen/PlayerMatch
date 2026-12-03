@@ -1,5 +1,5 @@
 """
-Train and evaluate PlayerMatch V5 next-season projection models.
+Train and evaluate the PlayerMatch next-season projection models.
 
 Input:
     public/player_history.json
@@ -199,8 +199,8 @@ def build_transition_frame(history: dict) -> tuple[pd.DataFrame, list[dict]]:
 
     if len(seasons) < 3:
         raise RuntimeError(
-            "V5 needs at least three historical seasons. "
-            "Run the V5 history builder first."
+            "Training needs at least three historical seasons. "
+            "Run scripts/build_player_history.py first."
         )
 
     lookups = [player_lookup(entry) for entry in seasons]
@@ -896,7 +896,7 @@ def main() -> None:
 
     holdout_season = observed_target_seasons[-1]
 
-    print("PlayerMatch V5 projection training")
+    print("PlayerMatch projection training")
     print(f"Historical seasons: {[entry['season'] for entry in seasons]}")
     print(f"Training examples: {len(frame)}")
     print(f"Final holdout season: {holdout_season}")

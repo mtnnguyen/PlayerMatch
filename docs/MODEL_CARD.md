@@ -278,11 +278,11 @@ Historical relationships may not persist.
 
 ### Tail behavior
 
-Regression models can behave differently for extreme player profiles than for the middle of the league. V5.1 therefore reports descriptive holdout error by source-season scoring level, age group, and playing-time group. These slices help expose uneven model behavior but are not formal statistical tests.
+Regression models can behave differently for extreme player profiles than for the middle of the league. The trainer therefore reports descriptive holdout error by source-season scoring level, age group, and playing-time group. These slices help expose uneven model behavior but are not formal statistical tests.
 
 ### Model-selection uncertainty
 
-Two models can have nearly identical validation error. V5.1 addresses this with a transparent 2% simplicity tolerance, but that threshold is still a modelling choice and should be revisited with a longer history and repeated out-of-time evaluation.
+Two models can have nearly identical validation error. The trainer handles this with a transparent 2% simplicity tolerance, but that threshold is still a modelling choice and should be revisited with a longer history and repeated out-of-time evaluation.
 
 ## Responsible interpretation
 
@@ -315,7 +315,7 @@ Bad:
 Run:
 
 ```powershell
-python scripts/build_v5.py
+python scripts/build_data.py
 ```
 
 to rebuild historical data and projections.
@@ -323,7 +323,7 @@ to rebuild historical data and projections.
 Use:
 
 ```powershell
-python scripts/build_v5.py --skip-history
+python scripts/build_data.py --skip-history
 ```
 
 to retrain from an existing historical dataset.

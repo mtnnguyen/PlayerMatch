@@ -51,7 +51,7 @@ On Windows, replace `/tmp/playermatch-projections.json` with a writable temporar
 
 On November 12, 2026, a fresh virtual environment installed these pins, passed the Python tests, and retrained all five targets from the committed historical input. Every evaluation field and all 420 player projections matched the committed artifact exactly. Only `meta.generatedAt` differed. The published artifact was not replaced.
 
-The training command above writes to a temporary path. The default training command without `--output`, and `build_v5.py --skip-history`, overwrite `public/projections.json`; use them only when intentionally publishing a new artifact after review.
+The training command above writes to a temporary path. The default training command without `--output`, and `build_data.py --skip-history`, overwrite `public/projections.json`; use them only when intentionally publishing a new artifact after review.
 
 ## Case study
 
@@ -68,7 +68,7 @@ This writes `docs/CASE_STUDY.md`, `docs/case-study.csv`, and `docs/case-study.sv
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/build_v5.py
+python scripts/build_data.py
 ```
 
 This contacts NBA Stats and replaces generated artifacts. Endpoint availability, timeouts, and data revisions are external dependencies. A fresh NBA API download was **not** verified as part of the cached-data reproduction check. The broad ingestion requirements remain separate from the tested cached-data pins.

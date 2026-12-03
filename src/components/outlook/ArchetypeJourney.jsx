@@ -1,35 +1,20 @@
 import React, { useMemo } from "react";
 
 import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  History,
-} from "lucide-react";
-
-import {
   buildArchetypeJourneys,
   summarizeArchetypeJourney,
 } from "../../model/historicalArchetypes";
 
 function JourneyTimeline({
-  title,
+  side,
   player,
   journey,
   summary,
 }) {
   return (
-    <section className="v3-card archetype-journey-card">
+    <section className={`v3-card archetype-journey-card archetype-journey-card--${side}`}>
       <div className="archetype-journey-heading">
-        <div>
-          <span>{title}</span>
-          <h3>{player.name}</h3>
-        </div>
-
-        <History
-          size={19}
-          aria-hidden="true"
-        />
+        <h3>{player.name}</h3>
       </div>
 
       <div className="archetype-journey-line">
@@ -61,10 +46,7 @@ function JourneyTimeline({
               {index <
                 journey.length -
                   1 && (
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                />
+                <span className="archetype-journey-arrow" aria-hidden="true">→</span>
               )}
             </React.Fragment>
           )
@@ -72,10 +54,6 @@ function JourneyTimeline({
       </div>
 
       <div className="archetype-journey-summary">
-        <strong>
-          {summary?.headline}
-        </strong>
-
         <p>
           Latest:{" "}
           <b>
@@ -153,11 +131,28 @@ export function ArchetypeJourneyView({
       [comparisonJourney]
     );
 
+  // Names are unique within a season, so equal names in the same
+  // season mean the same cluster.
+  const overlap = useMemo(() => {
+    const comparisonBySeason = new Map(
+      comparisonJourney.map((row) => [row.season, row.name])
+    );
+    const shared = selectedJourney.filter((row) =>
+      comparisonBySeason.has(row.season)
+    );
+    return {
+      shared: shared.length,
+      same: shared.filter(
+        (row) => comparisonBySeason.get(row.season) === row.name
+      ).length,
+    };
+  }, [selectedJourney, comparisonJourney]);
+
   return (
     <div className="outlook-journey-grid">
       <div className="outlook-journey-stack">
         <JourneyTimeline
-          title="Primary player"
+          side="left"
           player={
             model.selectedPlayer
           }
@@ -170,7 +165,7 @@ export function ArchetypeJourneyView({
         />
 
         <JourneyTimeline
-          title="Comparison player"
+          side="right"
           player={
             model.comparisonPlayer
           }
@@ -185,84 +180,36 @@ export function ArchetypeJourneyView({
 
       <aside className="v3-card journey-read-card">
         <div className="v3-card-title">
-          <div>
-            <span>
-              ROLE EVOLUTION
-            </span>
-
-            <h3>
-              What changed?
-            </h3>
-          </div>
-
-          <History
-            size={19}
-            aria-hidden="true"
-          />
+          <h3>What changed</h3>
         </div>
 
-        <article>
-          <span>
-            {model.selectedPlayer.name}
-          </span>
+        <div className="journey-read-body">
+          {[
+            [model.selectedPlayer, selectedJourney, selectedSummary],
+            [model.comparisonPlayer, comparisonJourney, comparisonSummary],
+          ].map(([player, journey, summary]) =>
+            journey.length ? (
+              <p key={player.id}>
+                <strong>{player.name}</strong> was in{" "}
+                {journey[0].name} in {journey[0].season} and{" "}
+                {summary.latest.name} in {summary.latest.season}, with{" "}
+                {summary.changes} label change
+                {summary.changes === 1 ? "" : "s"} in between.
+              </p>
+            ) : null
+          )}
 
-          <p>
-            {
-              selectedSummary
-                ?.headline
-            }
-          </p>
-        </article>
-
-        <article>
-          <span>
-            {model.comparisonPlayer.name}
-          </span>
-
-          <p>
-            {
-              comparisonSummary
-                ?.headline
-            }
-          </p>
-        </article>
-
-        <article className="journey-read-decision">
-          <CheckCircle2
-            size={16}
-            aria-hidden="true"
-          />
-
-          <div>
-            <span>
-              How to use this
-            </span>
-
+          {overlap.shared > 0 && (
             <p>
-              Archetype movement is useful for spotting a changing statistical role. Pair it with the Development trend chart to see which numbers moved with the label.
+              They were in the same group in {overlap.same} of{" "}
+              {overlap.shared} shared seasons.
             </p>
-          </div>
-        </article>
+          )}
 
-        <article className="projection-read-warning">
-          <AlertTriangle
-            size={16}
-            aria-hidden="true"
-          />
-
-          <div>
-            <span>
-              Important limitation
-            </span>
-
-            <p>
-              {
-                selectedSummary
-                  ?.caveat
-              }
-            </p>
-          </div>
-        </article>
+          <p className="journey-read-caveat">
+            {selectedSummary?.caveat}
+          </p>
+        </div>
       </aside>
     </div>
   );

@@ -1,5 +1,4 @@
--- Persistence guesses that next season equals this season.
--- Its average miss (MAE) on the held-out 2025-26 season, for three stats.
+-- Persistence MAE on the 2025-26 holdout.
 SELECT
   COUNT(*) AS players,
   ROUND(AVG(ABS(next_season.pts - this_season.pts)), 3) AS pts_mae,

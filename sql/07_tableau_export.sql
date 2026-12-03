@@ -1,5 +1,4 @@
--- One flat row per player per season for Tableau: names joined in,
--- and each player's change from the previous season when there is one.
+-- Flat player-season table for Tableau, with points change from the previous season.
 SELECT
   players.name,
   player_seasons.season,

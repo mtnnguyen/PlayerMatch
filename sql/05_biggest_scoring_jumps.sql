@@ -1,5 +1,4 @@
--- The ten biggest one-season jumps in points per game.
--- LAG looks up the same player's previous season.
+-- Biggest one-season jumps in points per game.
 WITH with_previous AS (
   SELECT
     player_id,

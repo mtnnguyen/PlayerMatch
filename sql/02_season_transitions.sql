@@ -1,5 +1,4 @@
--- One row per player who was eligible in two seasons in a row.
--- These pairs are the forecast's training examples.
+-- Players eligible in back-to-back seasons: the forecast training examples.
 SELECT COUNT(*) AS transitions
 FROM player_seasons AS this_season
 JOIN player_seasons AS next_season

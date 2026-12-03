@@ -1,0 +1,240 @@
+.visuals-view-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(350px, 0.65fr);
+  gap: 10px;
+}
+
+.league-profile-card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 72px 28px minmax(0, 1fr) 32px auto;
+  overflow: visible;
+}
+
+.league-profile-title {
+  min-height: 72px;
+  align-items: flex-start;
+}
+
+.league-profile-title p {
+  max-width: 650px;
+  margin: 4px 0 0;
+  color: #666c74;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.profile-help {
+  position: relative;
+  max-width: 185px;
+}
+
+.profile-help summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4d545c;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profile-help > div {
+  position: absolute;
+  z-index: 100;
+  top: 28px;
+  right: 0;
+  width: 310px;
+  padding: 10px;
+  color: #343940;
+  background: white;
+  border: 1px solid #bbb7ae;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.friendly-scale {
+  display: grid;
+  grid-template-columns: 105px 125px minmax(180px, 1fr) 125px;
+  gap: 7px;
+  align-items: center;
+  padding: 0 10px;
+  color: #6b7179;
+  background: #ece9e1;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* Same columns as .friendly-profile-row so labels sit over their bands. */
+.friendly-scale-labels {
+  position: relative;
+  grid-column: 3;
+  height: 100%;
+}
+
+.friendly-scale-labels > * {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.friendly-scale strong {
+  color: #2f343a;
+}
+
+.friendly-profile-rows {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.friendly-profile-row {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 105px 125px minmax(180px, 1fr) 125px;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid #dfdbd3;
+}
+
+.friendly-profile-row:last-child {
+  border-bottom: 0;
+}
+
+.friendly-feature,
+.friendly-read {
+  display: flex;
+  flex-direction: column;
+}
+
+.friendly-feature strong {
+  font-size: 13px;
+}
+
+.friendly-feature span,
+.friendly-read span {
+  color: #777d85;
+  font-size: 12px;
+}
+
+.friendly-read strong {
+  color: #444a52;
+  font-size: 12px;
+}
+
+.friendly-read--right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.friendly-track {
+  position: relative;
+  height: 22px;
+  background: linear-gradient(90deg, #eef3ff, #f8f7f2 50%, #fff0e8);
+  border: 1px solid #d5d1c8;
+}
+
+.friendly-track > i {
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 2px;
+  background: #434950;
+}
+
+.friendly-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #e0ddd5;
+}
+
+/* Band edges at z = -1.5, -0.5, 0.5, 1.5 on a -3..3 track. */
+.friendly-grid--1 { left: 25%; }
+.friendly-grid--2 { left: 41.667%; }
+.friendly-grid--3 { left: 58.333%; }
+.friendly-grid--4 { left: 75%; }
+
+.friendly-marker {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.friendly-marker--left {
+  margin-top: -4px;
+  background: var(--blue);
+}
+
+.friendly-marker--right {
+  margin-top: 4px;
+  background: var(--orange);
+}
+
+.friendly-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 10px;
+  background: #ece9e1;
+  border-top: 1px solid var(--line);
+}
+
+.friendly-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #555b63;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.friendly-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.friendly-dot--blue { background: var(--blue); }
+.friendly-dot--orange { background: var(--orange); }
+
+.human-read-card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 58px minmax(0, 1fr);
+}
+
+.human-read-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px;
+}
+
+.human-read-body p {
+  margin: 0 0 12px;
+  color: #1c2026;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.human-read-body .human-read-caveat {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  color: #5d636b;
+  border-top: 1px solid #ddd9d1;
+  font-size: 12px;
+}

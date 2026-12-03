@@ -1,0 +1,129 @@
+@media (max-width: 1080px), (max-height: 740px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+
+  .main-stage {
+    min-height: 720px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .main-view {
+    height: auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .model-status {
+    display: none;
+  }
+
+  .matchup-view,
+  .analysis-view,
+  .visuals-view,
+  .model-view {
+    display: block;
+  }
+
+  .matchup-view .matchup-stage,
+  .matchup-view-bottom,
+  .analysis-view-grid,
+  .visuals-view-grid,
+  .model-view-grid {
+    margin-bottom: 10px;
+  }
+
+  .matchup-view-bottom,
+  .analysis-view-grid,
+  .visuals-view-grid,
+  .model-view-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-context {
+    margin-bottom: 10px;
+    grid-template-columns: 1fr 90px 1fr;
+  }
+
+  .match-context-actions {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .analysis-view-rail {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .league-profile-card,
+  .human-read-card,
+  .model-guide-card {
+    min-height: 620px;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-stage {
+    padding: 8px;
+  }
+
+  .main-nav button {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .matchup-view-bottom,
+  .analysis-view-rail {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .friendly-scale {
+    grid-template-columns: 62px minmax(110px, 1fr);
+  }
+
+  .friendly-scale-labels {
+    grid-column: 2;
+  }
+
+  .friendly-profile-row {
+    grid-template-columns: 62px minmax(110px, 1fr);
+    grid-template-areas:
+      "feature track"
+      "left right";
+    padding: 4px 0;
+  }
+
+  .friendly-feature { grid-area: feature; }
+  .friendly-track { grid-area: track; }
+  .friendly-read--left { grid-area: left; }
+  .friendly-read--right { grid-area: right; }
+
+  .friendly-read--left,
+  .friendly-read--right {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

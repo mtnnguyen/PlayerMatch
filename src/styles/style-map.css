@@ -1,0 +1,267 @@
+.style-map-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.style-map-controls label {
+  display: grid;
+  gap: 3px;
+}
+
+.style-map-controls label > span {
+  color: #646a72;
+  font:
+    900 12px
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+}
+
+.style-map-controls select {
+  min-width: 120px;
+  height: 32px;
+  padding: 0 28px 0 8px;
+  color: #252a30;
+  background: #ece9e1;
+  border: 1px solid #c9c5bb;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.style-map-profile-chip {
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 6px 9px;
+  color: #3d434a;
+  border: 1px solid #b9b5ab;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.style-map-wrap {
+  min-height: 0;
+  display: grid;
+  grid-template-rows:
+    minmax(0, 1fr)
+    42px;
+  padding: 6px 10px 8px;
+}
+
+.style-map-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+}
+
+.style-map-zero-line {
+  stroke: #dad6ce;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.style-map-axis-label {
+  fill: #5f666e;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.style-map-point {
+  fill: #7f8791;
+  opacity: 0.45;
+  cursor: pointer;
+  transition:
+    opacity 120ms ease,
+    r 120ms ease;
+}
+
+.style-map-point:hover,
+.style-map-point--hovered {
+  fill: #293039;
+  opacity: 1;
+}
+
+.style-map-point--left {
+  fill: var(--blue);
+  opacity: 1;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.style-map-point--right {
+  fill: var(--orange);
+  opacity: 1;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.style-map-point--dimmed {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.style-map-point--left.style-map-point--dimmed,
+.style-map-point--right.style-map-point--dimmed {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.style-map-player-label {
+  fill: #20262c;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.style-map-hover {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  color: #1c2026;
+  background: #ece9e1;
+  border-top: 1px solid var(--line);
+}
+
+.style-map-hover strong {
+  flex: 0 0 auto;
+  color: #1c2026;
+  font-size: 13px;
+}
+
+.style-map-hover span {
+  overflow: hidden;
+  color: #5d636b;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.style-map-insight-card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 58px;
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow: auto;
+}
+
+.style-map-insight-card > article {
+  min-height: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd9d1;
+}
+
+.style-map-insight-card > article > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #5d636b;
+  font-size: 13px;
+}
+
+.style-map-insight-card > article > strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #1c2026;
+  font-size: 16px;
+}
+
+.style-map-insight-card p {
+  margin: 0;
+  color: #1c2026;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.style-map-explained {
+  background: #f0f4e8;
+}
+
+.style-map-neighbors > div {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.style-map-neighbors button {
+  min-width: 0;
+  min-height: 24px;
+  display: grid;
+  grid-template-columns:
+    22px
+    minmax(0, 1fr)
+    34px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px;
+  color: #2b3036;
+  background: #ece9e1;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.style-map-neighbors button:hover {
+  background: white;
+}
+
+.style-map-neighbors button > span {
+  color: #858b92;
+  font-size: 13px;
+}
+
+.style-map-neighbors button > strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.style-map-neighbors button > small {
+  color: #727880;
+  font-size: 12px;
+  text-align: right;
+}
+
+.style-map-insight-card
+.visual-advanced-detail p {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+@media (max-width: 1160px) {
+  .visual-switcher > div:first-child > strong {
+    display: none;
+  }
+
+  .visual-switcher-buttons button {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 820px) {
+  .style-map-controls {
+    width: 100%;
+  }
+
+  .style-map-controls label {
+    flex: 1;
+  }
+
+  .style-map-controls select {
+    width: 100%;
+  }
+
+  .style-map-insight-card {
+    min-height: 620px;
+  }
+}

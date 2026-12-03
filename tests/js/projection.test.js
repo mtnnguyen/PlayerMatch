@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { projectionComparisonRead } from "../../src/model/projection";
+import { projectionComparisonRead, topScorerCaution } from "../../src/model/projection";
 
 const left = { name: "Left player" };
 const right = { name: "Right player" };
@@ -36,8 +36,8 @@ describe("projection comparison wording", () => {
   });
 
   test("a small nonzero gap still includes the historical-error caveat", () => {
-    expect(compare(20, 21).headline).toContain(
-      "Right player has the higher point estimate, but the gap is smaller"
+    expect(compare(20, 21).headline).toBe(
+      "Right player projects higher by 1 PPG, which is smaller than the typical miss of ±2 PPG."
     );
   });
 });
@@ -45,7 +45,6 @@ describe("projection comparison wording", () => {
 import {
   formatProjectionValue, formatProjectionChange, formatProjectionError,
   formatProjectionErrorMagnitude, formatProjectionSignedError,
-  projectionErrorBadge, projectionDirectionCopy, playerProjectionStory,
 } from "../../src/model/projection";
 
 describe("unavailable projections", () => {
@@ -55,8 +54,6 @@ describe("unavailable projections", () => {
       formatProjectionErrorMagnitude, formatProjectionSignedError, formatProjectionError]) {
       expect(format("pts", value)).toBe("Unavailable");
     }
-    expect(projectionErrorBadge("pts", { historicalErrorBand80: value }).label).toBe("Error unavailable");
-    expect(projectionDirectionCopy({ projected: value, direction: "Increase" })).toBe("No projection");
     const comparison = projectionComparisonRead("pts", left, right,
       { projected: value }, { projected: 20 });
     expect(comparison.headline).toBe("Projection comparison unavailable.");
@@ -74,7 +71,35 @@ describe("unavailable projections", () => {
     expect(comparison.headline).toContain("Right player has the higher");
     expect(comparison.detail).toContain("Historical error is unavailable");
   });
-  test("does not invent a stable story from missing changes", () => {
-    expect(playerProjectionStory("Player", { projections: { pts: { change: 1 } } })).toBeNull();
+});
+
+describe("topScorerCaution", () => {
+  const evaluation = {
+    selectedModel: "Ridge",
+    diagnostics: { dimensions: { scoringLevel: { groups: [
+      { key: "top", sampleCount: 33, selectedMAE: 2.456, baselineMAE: 2.318, maeImprovementPct: -6 },
+    ] } } },
+  };
+  const dataset = {
+    players: Array.from({ length: 20 }, (_, i) => ({ projections: { pts: { current: i } } })),
+  };
+  const withPoints = (pts) => ({ projections: { pts: { current: pts } } });
+
+  const entry = (name, pts) => ({ player: { name }, projection: withPoints(pts) });
+
+  test("names the losing slice once, even for two top scorers", () => {
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 18), entry("B", 10)])).toBe(
+      "A is a top-10% scorer this season. In the held-out test, persistence beat Ridge on this stat for top-10% scorers: 2.318 against 2.456 average miss (33 players)."
+    );
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 18), entry("B", 19)])).toMatch(
+      /^A and B are both top-10% scorers this season\./
+    );
+  });
+
+  test("stays quiet below the cutoff or when the model won the slice", () => {
+    expect(topScorerCaution(evaluation, dataset, [entry("A", 10)])).toBeNull();
+    const won = structuredClone(evaluation);
+    won.diagnostics.dimensions.scoringLevel.groups[0].maeImprovementPct = 5;
+    expect(topScorerCaution(won, dataset, [entry("A", 18)])).toBeNull();
   });
 });

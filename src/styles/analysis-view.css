@@ -1,0 +1,146 @@
+.analysis-view,
+.visuals-view,
+.model-view {
+  display: grid;
+  grid-template-rows: 58px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.analysis-view-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(350px, 0.72fr);
+  gap: 10px;
+}
+
+.analysis-view .stat-battle-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr) 34px;
+}
+
+.analysis-view .analysis-heading {
+  min-height: 60px;
+  padding: 10px 14px;
+}
+
+.analysis-view .analysis-heading h2 {
+  font-size: 19px;
+}
+
+.analysis-view .battle-table {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  padding: 0 14px;
+}
+
+.analysis-view .battle-row {
+  min-height: 0;
+  grid-template-columns: 88px minmax(190px, 1fr) 88px;
+  gap: 10px;
+}
+
+.analysis-view .battle-value strong {
+  font-size: 16px;
+}
+
+.analysis-view .battle-value span {
+  font-size: 12px;
+}
+
+.analysis-view .battle-label strong {
+  font-size: 13px;
+}
+
+.analysis-view .battle-label span {
+  font-size: 13px;
+}
+
+.analysis-view .percentile-key {
+  padding: 7px 13px;
+  font-size: 12px;
+}
+
+.analysis-view-rail {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1.12fr 0.98fr 0.78fr 0.92fr;
+  gap: 8px;
+}
+
+.analysis-view-rail > * {
+  min-height: 0;
+}
+
+.analysis-view-rail .analysis-card,
+.analysis-view-rail .compact-matches-card {
+  display: grid;
+  grid-template-rows: 46px minmax(0, 1fr);
+}
+
+.analysis-view-rail .analysis-card-title,
+.analysis-view-rail .panel-title {
+  min-height: 46px;
+  padding: 7px 10px;
+}
+
+.analysis-view-rail .analysis-card-title h3,
+.analysis-view-rail .panel-title h3 {
+  font-size: 14px;
+}
+
+.analysis-view-rail .analysis-card-title span,
+.analysis-view-rail .panel-title span {
+  font-size: 12px;
+}
+
+.analysis-view-rail .driver-list,
+.analysis-view-rail .difference-list,
+.analysis-view-rail .stability-list {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.analysis-view-rail .driver-row {
+  min-height: 0;
+  padding: 3px 9px;
+  grid-template-columns: 23px minmax(0, 1fr) 44px;
+}
+
+.analysis-view-rail .driver-row strong,
+.analysis-view-rail .difference-list strong,
+.analysis-view-rail .difference-list span,
+.analysis-view-rail .stability-row > span,
+.analysis-view-rail .stability-row > strong {
+  font-size: 12px;
+}
+
+.analysis-view-rail .driver-row small {
+  display: none;
+}
+
+.analysis-view-rail .difference-list > div {
+  min-height: 0;
+  padding: 3px 9px;
+}
+
+.analysis-view-rail .stability-list {
+  padding: 2px 9px;
+}
+
+.analysis-view-rail .stability-row {
+  min-height: 0;
+  grid-template-columns: 62px 1fr 48px;
+  gap: 7px;
+}
+
+.analysis-view-rail .stability-summary {
+  padding: 5px 9px;
+}
+
+.analysis-view-rail .stability-summary strong,
+.analysis-view-rail .stability-summary span {
+  font-size: 12px;
+}

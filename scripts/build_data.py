@@ -1,15 +1,15 @@
 """
-One-command PlayerMatch V5 data build.
+Build every PlayerMatch data file with one command.
 
 Runs:
     1. build_player_history.py
     2. train_projection_models.py
 
 Usage:
-    python scripts/build_v5.py
+    python scripts/build_data.py
 
 If player_history.json is already current and you only want to retrain models:
-    python scripts/build_v5.py --skip-history
+    python scripts/build_data.py --skip-history
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def main() -> None:
 
     run("train_projection_models.py")
 
-    print("\nPlayerMatch V5 data build complete.")
+    print("\nPlayerMatch data build complete.")
     print("Generated:")
     print("  public/players.json")
     print("  public/player_history.json")

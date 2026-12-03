@@ -155,13 +155,10 @@ export default function TrendLineChart({
     );
 
   return (
-    <section className="v3-card historical-chart-card">
-      <div className="v3-card-title historical-chart-title">
+    <section className="panel historical-chart-card">
+      <div className="panel-title historical-chart-title">
         <div>
-          <span>DEVELOPMENT TREND</span>
-          <h3>
-            How has this stat changed over time?
-          </h3>
+          <h3>Season by season</h3>
           <p>
             Each point is one regular season where the player met the historical eligibility filters.
           </p>

@@ -86,7 +86,7 @@ export default function ModelControls({
                   }
                   title={
                     disabled
-                      ? "Run the V2 data pipeline first"
+                      ? "This dataset has no per-36 or per-100 stats"
                       : config.label
                   }
                 >
@@ -117,7 +117,7 @@ export default function ModelControls({
           title={
             supportsPositions
               ? "Choose which players can appear as comparison candidates"
-              : "Run the V2 data pipeline first"
+              : "This dataset has no position data"
           }
         >
           {POOL_FILTERS.map((option) => (

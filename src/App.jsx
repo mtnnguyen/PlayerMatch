@@ -56,7 +56,7 @@ export default function App() {
   const statBasisLabel = STAT_BASES[model.statBasis].label;
 
   return (
-    <div className="app-shell v3-shell">
+    <div className="app-shell">
       <Header
         season={model.dataset.meta?.season}
         activeView={activeView}
@@ -66,7 +66,7 @@ export default function App() {
         onOpenMethodology={() => setShowMethodology(true)}
       />
 
-      <main className="v3-stage" id="main-content" tabIndex="-1">
+      <main className="main-stage" id="main-content" tabIndex="-1">
         {activeView === "matchup" && (
           <MatchupView model={model} />
         )}
@@ -74,7 +74,6 @@ export default function App() {
         {activeView === "analysis" && (
           <AnalysisView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -82,7 +81,6 @@ export default function App() {
         {activeView === "visuals" && (
           <VisualsView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -90,7 +88,6 @@ export default function App() {
         {activeView === "trends" && (
           <TrendsView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -98,7 +95,6 @@ export default function App() {
         {activeView === "outlook" && (
           <OutlookView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}
@@ -106,7 +102,6 @@ export default function App() {
         {activeView === "model" && (
           <ModelView
             model={model}
-            statBasisLabel={statBasisLabel}
             onEditMatchup={() => setActiveView("matchup")}
           />
         )}

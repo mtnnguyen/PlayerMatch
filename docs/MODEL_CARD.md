@@ -2,169 +2,37 @@
 
 ## Purpose
 
-PlayerMatch estimates selected NBA per-game statistics for the following season and exposes how the models were evaluated.
-
-Targets:
-
-- PTS
-- REB
-- AST
-- TS%
-- USG%
-
-The projections are intended as an exploratory sports analytics model and decision-support tool, not as guaranteed forecasts.
+The forecast estimates five per-game stats for the next season: PTS, REB, AST, TS% and USG%. It exists to test one question, whether a trained model beats persistence (next season equals this season), and to show how that was measured. It is an exploratory model, not a guarantee of what a player will do.
 
 ## Data
 
-Source: NBA Stats API.
+Stats come from the NBA Stats API for the regular seasons 2020-21 through 2025-26. A player-season is eligible with at least 15 games and at least 10 minutes per game. The current build produces 1,651 training examples.
 
-Default historical range:
-
-```text
-2020-21 through 2025-26
-```
-
-Default eligibility:
-
-```text
-at least 15 games
-at least 10 minutes per game
-```
-
-The current build creates:
-
-```text
-1,651 season-to-season training examples
-```
-
-## Prediction unit
-
-One training observation represents:
-
-```text
-one eligible player in season t
-→ that same player's eligible outcome in season t+1
-```
+Each example is one eligible player in season t paired with the same player's stats in season t+1, so a player has to be eligible in both seasons to appear.
 
 ## Features
 
-Current statistical profile:
+The model sees the ten profile stats used elsewhere in the app (PTS, REB, AST, STL, BLK, FG%, 3P%, FT%, USG%, TS%), plus age, minutes per game and games played. It also gets the change from the previous season in PTS, REB, AST, TS%, USG% and minutes, a flag for whether a prior eligible season exists, and the number of eligible seasons on record.
 
-- PTS
-- REB
-- AST
-- STL
-- BLK
-- FG%
-- 3P%
-- FT%
-- USG%
-- TS%
-
-Context:
-
-- age
-- minutes per game
-- games played
-
-Recent movement:
-
-- ΔPTS
-- ΔREB
-- ΔAST
-- ΔTS%
-- ΔUSG%
-- ΔMIN
-
-History indicators:
-
-- prior eligible season available
-- count of eligible historical seasons
-
-The model feature row for season `t` is built only from information available at or before season `t`.
+Every feature for season t is built only from information available at or before season t.
 
 ## Candidate models
 
-### Persistence baseline
+Persistence predicts that next season equals this season. A model has to beat it to be worth using.
 
-```text
-next season = current season
-```
+Ridge regression is a regularized linear model. It handles correlated basketball stats well and its coefficients are readable.
 
-This baseline matters because a predictive model should demonstrate value over a simple, strong rule.
-
-### Ridge Regression
-
-Included because it provides:
-
-- a regularized linear benchmark
-- stable behavior with correlated basketball features
-- interpretable coefficients
-
-### Gradient Boosting
-
-Included because it can:
-
-- capture nonlinear relationships
-- model interactions without manually specifying them
-- provide feature-importance values
+Gradient boosting can pick up nonlinear effects and interactions without specifying them by hand, and it reports feature importances.
 
 ## Model selection
 
-PlayerMatch does **not** use a random player-season train/test split.
+There is no random train/test split, because that would let later seasons leak into training. Candidates are compared with expanding-window validation: train on the earlier transitions, validate on the next target season, add that season to the training window, and repeat.
 
-Candidate models are compared using expanding-window validation:
+After validation a 2% simplicity rule is applied. Any candidate within 2% of the best validation MAE counts as competitive, and the simplest competitive model wins, in the order persistence, Ridge, gradient boosting. This is a practical tolerance I chose, not the formal one-standard-error rule. The output records both the raw best model and the one picked after the rule.
 
-```text
-train on earlier transitions
-→ validate on the next target season
-→ expand the training window
-→ repeat
-```
+## Final holdout and projection
 
-This preserves chronological order.
-
-### Simplicity-aware selection
-
-PlayerMatch does not treat microscopic validation differences as strong evidence for extra model complexity.
-
-After expanding-window validation, it applies a **2% simplicity tolerance**:
-
-```text
-find the best validation MAE
-→ keep every candidate within 2% of that result
-→ choose the simplest competitive model
-```
-
-Complexity order:
-
-```text
-Persistence baseline
-Ridge
-Gradient Boosting
-```
-
-This is a transparent practical tolerance, not the formal one-standard-error rule. The output records both the raw best-validation model and the model selected after the simplicity rule.
-
-## Final holdout
-
-The latest fully observed target season is excluded from model-family selection.
-
-Current holdout:
-
-```text
-2025-26
-```
-
-The selected model is then evaluated against the persistence baseline on that held-out season.
-
-## Final training and projection
-
-After the holdout evaluation is recorded, the selected model is refit on all observed historical transitions and used to project:
-
-```text
-2026-27
-```
+The latest fully observed target season, 2025-26, is kept out of model selection. The selected model is then scored against persistence on that season. After the holdout result is recorded, the selected model is refit on all transitions and used to project 2026-27.
 
 ## Held-out results
 
@@ -176,15 +44,13 @@ After the holdout evaluation is recorded, the selected model is refit on all obs
 | TS% | Ridge | 3.107 | 3.487 | 4.057 | 10.9% |
 | USG% | Ridge | 2.141 | 2.314 | 2.817 | 7.5% |
 
-AST improves MAE by only 1.7% and should be treated as **essentially tied** with the persistence baseline rather than as a major forecasting gain.
+AST improves MAE by only 1.7%, which I treat as essentially tied with persistence rather than a real gain.
 
-The 2% simplicity rule selected **Ridge** for PTS instead of the raw best-validation model **Gradient Boosting**, and **Ridge** for TS% instead of **Gradient Boosting**. This keeps model complexity proportional to the strength of the validation evidence.
+For PTS and TS%, gradient boosting had the best raw validation MAE, but Ridge was within 2% and was selected under the simplicity rule.
 
 ## Holdout subgroup diagnostics
 
-The final holdout is also sliced using **source-season information only** across scoring level, age, and minutes per game.
-
-For the source-season **top 10% of scorers**:
+The holdout is also split by scoring level, age and minutes per game, using source-season information only. For the source-season top 10% of scorers:
 
 | Target | n | Model MAE | Baseline MAE | Mean signed error | Mean projection change |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -194,136 +60,44 @@ For the source-season **top 10% of scorers**:
 | TS% | 33 | 2.456 | 2.318 | -1.039 | -0.297 |
 | USG% | 33 | 2.148 | 2.442 | +0.135 | -1.053 |
 
-Interpretation:
+Mean signed error is prediction minus actual, so a negative value means the model predicted too low on average. Mean projection change is prediction minus the source-season value. These slices are descriptive, not significance tests.
 
-- `mean signed error = prediction - actual`
-- negative signed error means underprediction on average
-- `mean projection change = prediction - source-season value`
-- subgroup diagnostics are descriptive and are not significance tests
+For points, the model pulls top scorers down on average, but its signed error for the group is slightly positive, so on this holdout that pull did not turn into underpredicting elite scorers.
 
-The PTS model regresses the top-scoring decile downward on average, but the held-out signed error for that group is slightly positive rather than negative. In this holdout, regression toward the mean did **not** translate into systematic scoring underprediction for elite scorers.
+For TS% and rebounds, persistence beat Ridge in this group. TS% was also underpredicted on average (-1.039 points).
 
-The TS% result is less favorable at the top end: the persistence baseline is stronger for the top-scoring decile, and the negative signed error indicates some underprediction of next-season efficiency in that group.
+## Metrics
 
-## Evaluation metrics
-
-PlayerMatch reports:
-
-- MAE
-- RMSE
-
-The app foregrounds MAE because it maps directly to basketball units.
-
-For example:
-
-```text
-PTS MAE = 2.64
-```
-
-means the selected model missed held-out next-season scoring averages by about 2.64 points per game on average.
+The app reports MAE and RMSE and leads with MAE because it is in basketball units. A PTS MAE of 2.63 means the model's held-out scoring forecasts missed by about 2.63 points per game on average.
 
 ## Historical error band
 
-The Outlook view reports the 80th percentile of historical absolute validation errors.
-
-This is an empirical historical error summary.
-
-It is **not** a formal confidence interval and should not be interpreted as calibrated player-specific uncertainty.
+Outlook shows the 80th percentile of past absolute validation errors for each stat. It is a summary of how big misses have been, not a confidence interval, and it is not calibrated for individual players.
 
 ## Feature importance
 
-For Ridge, PlayerMatch uses the absolute standardized coefficients.
-
-For Gradient Boosting, PlayerMatch uses model feature importances.
-
-Feature importance describes how strongly the fitted model used an input. It does not establish causation.
+For Ridge the app shows absolute standardized coefficients; for gradient boosting, the model's feature importances. Both describe how much the fitted model leaned on an input. Neither shows cause and effect.
 
 ## Leakage controls
 
-- season `t+1` target values are never included in season `t` features
-- chronological validation is used instead of random transition splitting
-- the final holdout target season is excluded during model-family selection
-- final projections are created only after evaluation is complete
+Season t+1 targets never appear in season t features. Validation is chronological, the holdout season is excluded from model selection, and final projections are produced only after evaluation is finished.
 
 ## Known limitations
 
-### Survivorship / availability bias
+A training example only exists if the player is still eligible the next season. Players who retire, miss a lot of time or drop below the games or minutes cutoff disappear from the targets, which biases the sample toward players who kept their role.
 
-A training transition exists only when the player remains eligible in the following season.
+The model has no direct information about injuries, trades, coaching changes, teammate quality, lineups, tracking data, contracts or playoff role.
 
-Players who retire, miss substantial time, or fall below the games/minutes threshold can disappear from the target sample.
+Six seasons is a small history. League pace, style, rules and roles change, and past relationships may not hold.
 
-### Missing basketball context
+Regression models can behave differently at the extremes than in the middle of the league, which is why the subgroup table above exists. It shows uneven behavior but does not prove why it happens.
 
-The model does not directly include:
+Two models can have nearly the same validation error. The 2% rule handles that in a transparent way, but the threshold is still my choice and should be revisited with more seasons and repeated out-of-time tests.
 
-- injuries
-- transactions
-- coaching changes
-- teammate quality
-- lineup combinations
-- detailed tracking data
-- contract context
-- playoff usage
+## Reading a projection
 
-### Small number of seasons
+A projection is a point estimate with a known typical miss. "The model projects 27.4 PPG, and 80% of past misses were within 3.5" is a fair reading. "The player will score 27.4" is not. Likewise, Ridge slightly beating persistence on assists in one held-out season does not mean assist forecasting is solved.
 
-The default project intentionally uses a manageable multi-season sample rather than claiming long-run structural stability.
+## Reproducing the data
 
-### Structural change
-
-NBA pace, style, rules, team strategy, and player roles change over time.
-
-Historical relationships may not persist.
-
-### Tail behavior
-
-Regression models can behave differently for extreme player profiles than for the middle of the league. V5.1 therefore reports descriptive holdout error by source-season scoring level, age group, and playing-time group. These slices help expose uneven model behavior but are not formal statistical tests.
-
-### Model-selection uncertainty
-
-Two models can have nearly identical validation error. V5.1 addresses this with a transparent 2% simplicity tolerance, but that threshold is still a modelling choice and should be revisited with a longer history and repeated out-of-time evaluation.
-
-## Responsible interpretation
-
-Good:
-
-> The model projects 27.4 PPG, while its historical validation errors indicate substantial uncertainty around that point estimate.
-
-Bad:
-
-> The player will score 27.4 PPG.
-
-Good:
-
-> Ridge slightly beat the persistence baseline on the held-out season for assists.
-
-Bad:
-
-> Ridge definitively solves assist forecasting.
-
-Good:
-
-> This model is useful as a historical decision aid.
-
-Bad:
-
-> This model accounts for all basketball context.
-
-## Reproducibility
-
-Run:
-
-```powershell
-python scripts/build_v5.py
-```
-
-to rebuild historical data and projections.
-
-Use:
-
-```powershell
-python scripts/build_v5.py --skip-history
-```
-
-to retrain from an existing historical dataset.
+`python scripts/build_data.py` rebuilds the history and the projections. `python scripts/build_data.py --skip-history` retrains from the existing history. Both overwrite `public/projections.json`, so read `docs/REPRODUCIBILITY.md` before running them.

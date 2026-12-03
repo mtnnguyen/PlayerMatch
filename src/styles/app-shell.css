@@ -1,0 +1,107 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 68px minmax(0, 1fr);
+  overflow: hidden;
+  background: #e8e7e1;
+}
+
+.site-header {
+  position: relative;
+  top: auto;
+  min-height: 68px;
+  height: 68px;
+  grid-template-columns: 280px minmax(0, 1fr) auto;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.main-nav button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  color: #a3aab4;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.main-nav button:hover {
+  color: white;
+  background: #151a21;
+}
+
+.main-nav button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.model-status {
+  white-space: nowrap;
+}
+
+.main-stage {
+  min-height: 0;
+  height: 100%;
+  padding: 12px 16px 14px;
+  overflow: hidden;
+}
+
+.main-view {
+  height: 100%;
+  min-height: 0;
+}
+
+.panel {
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.panel-title {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-title > div > span {
+  display: block;
+  margin-bottom: 3px;
+  color: #666c74;
+  font: 900 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.panel-title h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}

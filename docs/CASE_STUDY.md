@@ -8,6 +8,8 @@ On the 2025–26 holdout, Ridge lowers true-shooting-percentage MAE from **3.487
 
 The top-decile mean signed TS% error is **−1.039 percentage points** (prediction minus actual). That describes average underprediction in this sample; it does not establish why it happened.
 
+Rebounds show the same pattern and a larger gap: for the top decile, Ridge's MAE is **0.873 RPG** against **0.773** for persistence (**13.0% worse**), while Ridge is 5.9% better overall.
+
 ![MAE improvement by target and group](case-study.svg)
 
 ## Evidence

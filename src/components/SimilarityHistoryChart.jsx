@@ -53,13 +53,10 @@ export default function SimilarityHistoryChart({
       .join(" ");
 
   return (
-    <section className="v3-card historical-chart-card">
-      <div className="v3-card-title historical-chart-title">
+    <section className="panel historical-chart-card">
+      <div className="panel-title historical-chart-title">
         <div>
-          <span>SIMILARITY OVER TIME</span>
-          <h3>
-            Did these players become more or less alike?
-          </h3>
+          <h3>Similarity score each season</h3>
           <p>
             Each season is re-standardized against that season's eligible league before calculating the pair similarity.
           </p>
@@ -100,7 +97,7 @@ export default function SimilarityHistoryChart({
                     textAnchor="end"
                     className="historical-axis-tick"
                   >
-                    {value}%
+                    {value}
                   </text>
                 </g>
               );
@@ -169,7 +166,7 @@ export default function SimilarityHistoryChart({
                     {row.score.toFixed(
                       1
                     )}
-                    % similarity
+                    /100 similarity
                   </title>
                 </circle>
 
@@ -189,7 +186,6 @@ export default function SimilarityHistoryChart({
                   {row.score.toFixed(
                     0
                   )}
-                  %
                 </text>
               </g>
             )

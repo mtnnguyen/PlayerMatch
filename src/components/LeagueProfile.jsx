@@ -10,17 +10,15 @@ export default function LeagueProfile({
   rows,
   left,
   right,
-  summary,
 }) {
   return (
-    <section className="v3-card league-profile-card">
-      <div className="v3-card-title league-profile-title">
+    <section className="panel league-profile-card">
+      <div className="panel-title league-profile-title">
         <div>
-          <span>LEAGUE PROFILE</span>
-          <h3>How each player compares to the NBA</h3>
+          <h3>Each stat against the league average</h3>
           <p>
-            Center means roughly league average. Moving right means stronger
-            production in this stat; moving left means lower production.
+            The center line is the average of the eligible player pool. Right
+            is higher, left is lower.
           </p>
         </div>
 
@@ -30,19 +28,22 @@ export default function LeagueProfile({
             How is this calculated?
           </summary>
           <div>
-            PlayerMatch standardizes each stat against the eligible player pool.
-            Analysts call this a z-score. The chart keeps the technical math in
-            the background and shows the result in plain language.
+            Each dot is a z-score: how many standard deviations the player is
+            from the pool average. Within 0.5 either way counts as average,
+            0.5 to 1.5 as above or below, and past 1.5 as far above or below.
+            Dots beyond 3 are pinned to the edge.
           </div>
         </details>
       </div>
 
       <div className="friendly-scale" aria-hidden="true">
-        <span>Far below</span>
-        <span>Below</span>
-        <strong>League average</strong>
-        <span>Above</span>
-        <span>Far above</span>
+        <div className="friendly-scale-labels">
+          <span style={{ left: "12.5%" }}>Far below</span>
+          <span style={{ left: "33.3%" }}>Below</span>
+          <strong style={{ left: "50%" }}>Average</strong>
+          <span style={{ left: "66.7%" }}>Above</span>
+          <span style={{ left: "87.5%" }}>Far above</span>
+        </div>
       </div>
 
       <div className="friendly-profile-rows">
@@ -94,14 +95,6 @@ export default function LeagueProfile({
         <span><i className="friendly-dot friendly-dot--blue" />{left.name}</span>
         <span><i className="friendly-dot friendly-dot--orange" />{right.name}</span>
       </div>
-
-      {summary && (
-        <div className="friendly-summary-strip">
-          <p><strong>Read:</strong> {summary.headline}</p>
-          <p><strong>Key difference:</strong> {summary.difference}</p>
-          <p><strong>Closest area:</strong> {summary.similarity}</p>
-        </div>
-      )}
     </section>
   );
 }

@@ -4,11 +4,6 @@ import {
 } from "react";
 
 import {
-  Boxes,
-  Info,
-} from "lucide-react";
-
-import {
   clusterForPlayer,
   nearestClusterMates,
   runKMeans,
@@ -215,15 +210,12 @@ export default function ArchetypeMap({
 
   return (
     <div className="visual-analytics-grid">
-      <section className="v3-card analytics-chart-card">
-        <div className="v3-card-title analytics-chart-title">
+      <section className="panel analytics-chart-card">
+        <div className="panel-title analytics-chart-title">
           <div>
-            <span>
-              UNSUPERVISED PLAYER GROUPS
-            </span>
 
             <h3>
-              Data-Driven Archetypes
+              K-means archetypes
             </h3>
 
             <p>
@@ -467,7 +459,7 @@ export default function ArchetypeMap({
             ) : (
               <>
                 <strong>
-                  Explore player groups
+                  Hover a dot
                 </strong>
 
                 <span>
@@ -479,22 +471,14 @@ export default function ArchetypeMap({
         </div>
       </section>
 
-      <aside className="v3-card archetype-insight-card">
-        <div className="v3-card-title">
+      <aside className="panel archetype-insight-card">
+        <div className="panel-title">
           <div>
-            <span>
-              DATA-DRIVEN ARCHETYPE
-            </span>
 
             <h3>
               {leftCluster?.name}
             </h3>
           </div>
-
-          <Boxes
-            size={19}
-            aria-hidden="true"
-          />
         </div>
 
         <article className="archetype-summary">
@@ -612,12 +596,7 @@ export default function ArchetypeMap({
                   }
                 >
                   <span>
-                    {String(
-                      index + 1
-                    ).padStart(
-                      2,
-                      "0"
-                    )}
+                    {index + 1}
                   </span>
 
                   <strong>
@@ -649,7 +628,7 @@ export default function ArchetypeMap({
 
         <article className="visual-insight-caution">
           <span>
-            Important limitation
+            Limits
           </span>
 
           <p>
@@ -663,11 +642,7 @@ export default function ArchetypeMap({
           </summary>
 
           <p>
-            <Info
-              size={13}
-              aria-hidden="true"
-            />
-            {" "}K-means runs on the same standardized, weighted 10-feature space used by PlayerMatch. Deterministic farthest-first initialization is used so the same settings produce the same groups.
+            K-means runs on the same standardized, weighted 10-feature space used by PlayerMatch. Deterministic farthest-first initialization is used so the same settings produce the same groups.
           </p>
 
           <p>

@@ -4,26 +4,22 @@ export default function MatchContext({
   left,
   right,
   similarity,
-  profile,
-  statBasisLabel,
   onSwap,
   onEditMatchup,
 }) {
   return (
     <div className="match-context">
       <div className="match-context-player match-context-player--left">
-        <span>Primary</span>
         <strong>{left.name}</strong>
         <small>{left.team}{left.position ? ` · ${left.position}` : ""}</small>
       </div>
 
       <div className="match-context-center">
         <strong>{similarity.toFixed(0)}/100</strong>
-        <span>{profile} · {statBasisLabel}</span>
+        <span>similarity</span>
       </div>
 
       <div className="match-context-player match-context-player--right">
-        <span>Comparison</span>
         <strong>{right.name}</strong>
         <small>{right.team}{right.position ? ` · ${right.position}` : ""}</small>
       </div>

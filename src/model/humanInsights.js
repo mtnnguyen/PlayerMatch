@@ -1,23 +1,3 @@
-function ordinal(value) {
-  const rounded = Math.round(value);
-  const mod100 = rounded % 100;
-
-  if (mod100 >= 11 && mod100 <= 13) {
-    return `${rounded}th`;
-  }
-
-  switch (rounded % 10) {
-    case 1:
-      return `${rounded}st`;
-    case 2:
-      return `${rounded}nd`;
-    case 3:
-      return `${rounded}rd`;
-    default:
-      return `${rounded}th`;
-  }
-}
-
 export function leagueBand(z) {
   if (z >= 1.5) return { label: "Far above average", short: "Far above" };
   if (z >= 0.5) return { label: "Above average", short: "Above" };
@@ -26,90 +6,72 @@ export function leagueBand(z) {
   return { label: "Far below average", short: "Far below" };
 }
 
+function statValue(player, feature) {
+  const value = Number(player[feature.key] ?? 0).toFixed(1);
+  return feature.percentage ? `${value}%` : value;
+}
+
+// Every line reads from the same two lists (drivers sorted by contribution
+// to the cosine score, differences by weighted z gap). Mixing in category
+// percentiles made the brief name different stats for the same claim.
 export function buildDecisionBrief({
   left,
   right,
   similarity,
-  categories,
   drivers,
   differences,
   stability,
 }) {
-  if (!left || !right || !categories?.length) return null;
+  if (!left || !right) return null;
 
-  const biggestCategory = [...categories].sort(
-    (a, b) => Math.abs(b.left - b.right) - Math.abs(a.left - a.right)
-  )[0];
+  const topDrivers = (drivers ?? []).slice(0, 2);
+  const gap = differences?.[0];
+  const score = similarity.toFixed(0);
 
-  const closestCategory = [...categories].sort(
-    (a, b) => Math.abs(a.left - a.right) - Math.abs(b.left - b.right)
-  )[0];
+  const driverShare = topDrivers.reduce(
+    (sum, row) => sum + (row.contributionShare ?? 0),
+    0
+  );
 
-  const leftBest = [...categories].sort((a, b) => b.left - a.left)[0];
-  const rightBest = [...categories].sort((a, b) => b.right - a.right)[0];
+  let summary = `${right.name} scores ${score}/100 against ${left.name}.`;
+  if (topDrivers.length) {
+    const names = topDrivers.map((row) => row.longLabel.toLowerCase()).join(" and ");
+    summary += ` ${names[0].toUpperCase()}${names.slice(1)} account for ${driverShare.toFixed(0)}% of what pushes the score up.`;
+  }
 
-  const categoryWinner =
-    biggestCategory.left >= biggestCategory.right ? left : right;
-  const categoryLoser = categoryWinner.id === left.id ? right : left;
+  const rows = [];
 
-  const high = Math.max(biggestCategory.left, biggestCategory.right);
-  const low = Math.min(biggestCategory.left, biggestCategory.right);
+  if (topDrivers.length) {
+    rows.push({
+      label: "What drives the match",
+      text: topDrivers
+        .map((row) => `${row.longLabel} (${row.contributionShare.toFixed(0)}%)`)
+        .join(", "),
+    });
+  }
 
-  const driver = drivers?.[0];
-  const difference = differences?.[0];
-
-  let reliability = "This comparison is based on the current stat view.";
-  let reliabilityLabel = "Context check unavailable";
+  if (gap) {
+    rows.push({
+      label: "Biggest gap",
+      text: `${gap.longLabel}: ${statValue(left, gap)} for ${left.name}, ${statValue(right, gap)} for ${right.name}`,
+    });
+  }
 
   if (stability) {
-    if (stability.range <= 5) {
-      reliabilityLabel = "Very stable comparison";
-      reliability =
-        "The match barely changes after adjusting for minutes and possessions, so it looks fairly robust.";
-    } else if (stability.range <= 10) {
-      reliabilityLabel = "Moderately stable comparison";
-      reliability =
-        "The match moves somewhat after adjusting for minutes and possessions, so role and playing time matter.";
-    } else {
-      reliabilityLabel = "Context-sensitive comparison";
-      reliability =
-        "The match changes a lot after adjusting for minutes and possessions, so the headline score needs extra caution.";
-    }
+    const scores = stability.scores
+      .map((item) => `${item.score.toFixed(0)} ${item.label.toLowerCase()}`)
+      .join(", ");
+    rows.push({
+      label: "Across stat views",
+      text: `${scores} (range ${stability.range.toFixed(0)} points)`,
+    });
   }
 
   return {
-    summary:
-      `${right.name} has a ${similarity.toFixed(0)}/100 statistical similarity score to ${left.name}. ` +
-      `Their profiles line up most closely in ${closestCategory.name.toLowerCase()}, while ${biggestCategory.name.toLowerCase()} is the clearest category-level difference.`,
-
-    why:
-      driver
-        ? `${driver.longLabel} is the strongest positive reason the model connects these two players.`
-        : "The similarity comes from several features rather than one dominant stat.",
-
-    edge:
-      `${categoryWinner.name} has the clearer ${biggestCategory.name.toLowerCase()} edge (${ordinal(high)} percentile vs ${ordinal(low)} for ${categoryLoser.name}).`,
-
-    strengths: [
-      `${left.name}: ${leftBest.name} is the strongest category (${ordinal(leftBest.left)} percentile).`,
-      `${right.name}: ${rightBest.name} is the strongest category (${ordinal(rightBest.right)} percentile).`,
-    ],
-
-    reliabilityLabel,
-    reliability,
-
-    watch:
-      difference
-        ? `Watch ${difference.longLabel.toLowerCase()}. It is currently the largest standardized separation between the two players.`
-        : "Watch whether their roles and minutes stay similar over a larger sample.",
-
-    decision:
-      similarity >= 84
-        ? "This is a useful comparison, but the players should not be treated as interchangeable. Use the biggest differences as the deciding context."
-        : "This is better used as a reference point than as a direct substitute comparison.",
-
-    forecast:
-      "Historical trends are available in Trends, while backtested next-season estimates live in Outlook. Projections should be read together with the model-performance and historical-error information.",
+    summary,
+    rows,
+    caveat:
+      "The score compares box-score profiles. It does not measure value, defense beyond steals and blocks, or whether one player could replace the other.",
   };
 }
 
@@ -123,12 +85,14 @@ export function buildFriendlyProfileSummary(left, right, rows) {
 
   return {
     headline:
-      `${left.name} stands out most in ${leftHigh.longLabel.toLowerCase()}, while ${right.name} stands out most in ${rightHigh.longLabel.toLowerCase()}.`,
+      leftHigh.key === rightHigh.key
+        ? `Both players are furthest above average in ${leftHigh.longLabel.toLowerCase()}.`
+        : `${left.name} is furthest above average in ${leftHigh.longLabel.toLowerCase()}, ${right.name} in ${rightHigh.longLabel.toLowerCase()}.`,
     difference:
-      `${largestGap.longLabel} is the biggest league-relative difference between them.`,
+      `The biggest gap between them is ${largestGap.longLabel.toLowerCase()}.`,
     similarity:
-      `${closest.longLabel} is where their profiles look most alike relative to the league.`,
+      `They are closest in ${closest.longLabel.toLowerCase()}.`,
     caveat:
-      "This describes current statistical production relative to the player pool. It does not measure every part of defense, role, health, lineup fit or future development.",
+      "This is box-score production this season compared with the player pool. It leaves out most of defense, role, health and lineup fit.",
   };
 }

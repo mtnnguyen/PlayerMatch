@@ -1,17 +1,4 @@
-import {
-  Activity,
-  BarChart3,
-  Database,
-  Gauge,
-  Waves,
-} from "lucide-react";
-
 import { FEATURES } from "../config/modelConfig";
-
-import {
-  POOL_FILTERS,
-  STAT_BASES,
-} from "../config/viewConfig";
 
 import { percentile } from "../model/similarity";
 
@@ -38,12 +25,9 @@ export function StatBattle({
       aria-labelledby="stat-battle-title"
     >
       <div className="analysis-heading">
-        <div>
-          <span>Head-to-head</span>
-          <h2 id="stat-battle-title">
-            Statistical battle
-          </h2>
-        </div>
+        <h2 id="stat-battle-title">
+          Stat by stat
+        </h2>
 
         <div
           className="analysis-player-labels"
@@ -167,82 +151,8 @@ export function StatBattle({
 
       <div className="percentile-key">
         <span>
-          Bars show league percentile, not raw value.
+          Bars show each player's percentile in the league pool, not the raw value.
         </span>
-        <span>Higher percentile →</span>
-      </div>
-    </section>
-  );
-}
-
-export function CategoryEdge({
-  categories,
-}) {
-  return (
-    <section className="analysis-card">
-      <div className="analysis-card-title">
-        <div>
-          <span>League percentiles</span>
-          <h3>Category edge</h3>
-        </div>
-
-        <BarChart3 size={20} />
-      </div>
-
-      <div className="category-list">
-        {categories.map((category) => (
-          <div
-            className="category-row"
-            key={category.name}
-          >
-            <strong
-              className={
-                category.left >
-                category.right
-                  ? "edge-left"
-                  : ""
-              }
-            >
-              {category.left}
-            </strong>
-
-            <div>
-              <span>{category.name}</span>
-
-              <div
-                className="category-track"
-                aria-hidden="true"
-              >
-                <i />
-
-                <span
-                  className="category-left"
-                  style={{
-                    width: `${category.left}%`,
-                  }}
-                />
-
-                <span
-                  className="category-right"
-                  style={{
-                    width: `${category.right}%`,
-                  }}
-                />
-              </div>
-            </div>
-
-            <strong
-              className={
-                category.right >
-                category.left
-                  ? "edge-right"
-                  : ""
-              }
-            >
-              {category.right}
-            </strong>
-          </div>
-        ))}
       </div>
     </section>
   );
@@ -254,12 +164,7 @@ export function SimilarityDrivers({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Model contribution</span>
-          <h3>Why they match</h3>
-        </div>
-
-        <Gauge size={20} />
+        <h3>Why they match</h3>
       </div>
 
       <div className="driver-list">
@@ -270,9 +175,7 @@ export function SimilarityDrivers({
               key={driver.key}
             >
               <span className="driver-rank">
-                {String(
-                  index + 1
-                ).padStart(2, "0")}
+                {index + 1}
               </span>
 
               <div>
@@ -307,12 +210,7 @@ export function DifferencePanel({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Separation</span>
-          <h3>Biggest differences</h3>
-        </div>
-
-        <Activity size={20} />
+        <h3>Biggest differences</h3>
       </div>
 
       <div className="difference-list">
@@ -350,12 +248,7 @@ export function MatchStability({
   return (
     <section className="analysis-card">
       <div className="analysis-card-title">
-        <div>
-          <span>Robustness check</span>
-          <h3>Match stability</h3>
-        </div>
-
-        <Waves size={20} />
+        <h3>Match stability</h3>
       </div>
 
       <div className="stability-list">
@@ -378,7 +271,7 @@ export function MatchStability({
             </div>
 
             <strong>
-              {item.score.toFixed(1)}%
+              {item.score.toFixed(1)}
             </strong>
           </div>
         ))}
@@ -388,103 +281,10 @@ export function MatchStability({
         <strong>{stability.label}</strong>
 
         <span>
-          {stability.range.toFixed(1)} point spread
-          across stat bases
+          The score moves {stability.range.toFixed(1)} points
+          between per game, per 36 and per 100.
         </span>
       </div>
-    </section>
-  );
-}
-
-export function ModelDetails({
-  playerCount,
-  candidateCount,
-  profile,
-  statBasis,
-  poolFilter,
-  season,
-  weights,
-}) {
-  const poolLabel =
-    POOL_FILTERS.find(
-      (option) =>
-        option.key === poolFilter
-    )?.label ?? poolFilter;
-
-  return (
-    <section className="analysis-card">
-      <div className="analysis-card-title">
-        <div>
-          <span>Model details</span>
-          <h3>Current configuration</h3>
-        </div>
-
-        <Database size={20} />
-      </div>
-
-      <dl className="model-detail-grid">
-        <div>
-          <dt>Algorithm</dt>
-          <dd>Weighted cosine</dd>
-        </div>
-
-        <div>
-          <dt>League pool</dt>
-          <dd>{playerCount}</dd>
-        </div>
-
-        <div>
-          <dt>Candidates</dt>
-          <dd>{candidateCount}</dd>
-        </div>
-
-        <div>
-          <dt>Features</dt>
-          <dd>{FEATURES.length}</dd>
-        </div>
-
-        <div>
-          <dt>Stat basis</dt>
-          <dd>
-            {STAT_BASES[statBasis].label}
-          </dd>
-        </div>
-
-        <div>
-          <dt>Comparison pool</dt>
-          <dd>{poolLabel}</dd>
-        </div>
-
-        <div>
-          <dt>Standardization</dt>
-          <dd>League z-score</dd>
-        </div>
-
-        <div>
-          <dt>Profile</dt>
-          <dd>{profile}</dd>
-        </div>
-
-        <div>
-          <dt>Season</dt>
-          <dd>{season ?? "—"}</dd>
-        </div>
-      </dl>
-
-      <details className="weight-drawer">
-        <summary>Feature weights</summary>
-
-        <div>
-          {FEATURES.map((feature) => (
-            <span key={feature.key}>
-              <strong>{feature.label}</strong>
-              {Number(
-                weights[feature.key] ?? 0
-              ).toFixed(2)}
-            </span>
-          ))}
-        </div>
-      </details>
     </section>
   );
 }

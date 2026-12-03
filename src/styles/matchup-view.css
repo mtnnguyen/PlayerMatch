@@ -1,0 +1,167 @@
+.matchup-view {
+  display: grid;
+  grid-template-rows: minmax(330px, 1.08fr) minmax(245px, 0.92fr);
+  gap: 12px;
+}
+
+.matchup-view .matchup-stage {
+  height: 100%;
+  min-height: 0;
+}
+
+.matchup-view .stage-player-copy {
+  padding-top: clamp(18px, 2vh, 30px);
+  padding-bottom: clamp(16px, 2vh, 24px);
+}
+
+.matchup-view .player-portrait--large {
+  height: min(270px, 72%);
+}
+
+.matchup-view-bottom {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 0.75fr);
+  gap: 12px;
+}
+
+/* Why this score */
+.decision-brief-card {
+  display: grid;
+  grid-template-rows: 58px minmax(0, 1fr);
+}
+
+.decision-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px 16px;
+}
+
+.decision-summary {
+  max-width: 68ch;
+  margin: 0 0 14px;
+  color: #1c2026;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.decision-rows {
+  margin: 0;
+  border-top: 1px solid #ddd9d1;
+}
+
+.decision-rows > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ddd9d1;
+}
+
+.decision-rows dt {
+  color: #5d636b;
+  font-size: 13px;
+}
+
+.decision-rows dd {
+  margin: 0;
+  color: #1c2026;
+  font-size: 13px;
+}
+
+.decision-caveat {
+  margin: 12px 0 0;
+  color: #5d636b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Compact player pool */
+.compact-matches-card {
+  display: grid;
+  grid-template-rows: 58px minmax(0, 1fr);
+  background: #0e1319;
+  border-color: #2a3039;
+}
+
+.compact-matches-card .panel-title {
+  color: white;
+  border-bottom-color: #2a3039;
+}
+
+.compact-matches-card .panel-title h3 {
+  color: white;
+}
+
+.compact-matches-card .panel-title > small {
+  color: #a3aab4;
+  font-size: 12px;
+}
+
+.compact-matches-list {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.compact-matches-list button {
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 38px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  color: white;
+  background: #11161d;
+  border: 0;
+  border-bottom: 1px solid #2a3039;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compact-matches-list button:last-child {
+  border-bottom: 0;
+}
+
+.compact-matches-list button:hover {
+  background: #181e27;
+}
+
+.compact-match-rank {
+  color: #87909b;
+  font-size: 12px;
+}
+
+.compact-matches-list .player-portrait--search {
+  width: 38px;
+  height: 38px;
+}
+
+.compact-match-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.compact-match-copy strong,
+.compact-match-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-match-copy strong {
+  font-size: 13px;
+}
+
+.compact-match-copy small {
+  color: #9ca4af;
+  font-size: 12px;
+}
+
+.compact-match-score {
+  justify-self: end;
+  color: var(--accent);
+  font: 500 15px var(--font-mono);
+}

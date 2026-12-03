@@ -34,12 +34,11 @@ export default function MatchDriversChart({
 
   return (
     <div className="visual-analytics-grid">
-      <section className="v3-card analytics-chart-card">
-        <div className="v3-card-title analytics-chart-title">
+      <section className="panel analytics-chart-card">
+        <div className="panel-title analytics-chart-title">
           <div>
-            <span>MODEL EXPLAINABILITY</span>
             <h3>
-              What is pulling these players together?
+              Share of the similarity score
             </h3>
             <p>
               Bars show each feature's share of the positive similarity evidence under the {profile} model.
@@ -59,12 +58,7 @@ export default function MatchDriversChart({
                 key={row.key}
               >
                 <span className="driver-chart-rank">
-                  {String(
-                    index + 1
-                  ).padStart(
-                    2,
-                    "0"
-                  )}
+                  {index + 1}
                 </span>
 
                 <div className="driver-chart-label">
@@ -104,12 +98,11 @@ export default function MatchDriversChart({
         </div>
       </section>
 
-      <aside className="v3-card visual-insight-card">
-        <div className="v3-card-title">
+      <aside className="panel visual-insight-card">
+        <div className="panel-title">
           <div>
-            <span>ANALYST READ</span>
             <h3>
-              Why did the model return this match?
+              What drives the score
             </h3>
           </div>
         </div>
@@ -135,18 +128,9 @@ export default function MatchDriversChart({
           <p>{summary.takeaway}</p>
         </article>
 
-        <article className="visual-insight-decision">
-          <span>
-            How to use this
-          </span>
-          <p>
-            If the result surprises you, check whether the top drivers make basketball sense for the question you are asking. You can then test a different profile in the Model tab.
-          </p>
-        </article>
-
         <article className="visual-insight-caution">
           <span>
-            Do not overread it
+            Limits
           </span>
           <p>{summary.caveat}</p>
         </article>

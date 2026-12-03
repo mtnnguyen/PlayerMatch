@@ -31,17 +31,9 @@
 .control-group > span {
   margin: 0;
   padding: 0;
-  color: #555b63;
-  font:
-    900 12px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: #3d434a;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .control-group p {
@@ -71,8 +63,8 @@
   background: #e9e6de;
   border: 1px solid #c9c5bb;
   border-radius: 3px;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -82,9 +74,9 @@
 }
 
 .control-buttons button.active {
-  color: #0a0d11;
-  background: var(--lime);
-  border-color: #9fce20;
+  color: var(--accent);
+  background: #1c2026;
+  border-color: #1c2026;
 }
 
 .control-buttons button:disabled {
@@ -110,7 +102,6 @@
   padding: 16px;
   background: #11161d;
   color: white;
-  border-left: 4px solid var(--lime);
 }
 
 .custom-weights-heading {
@@ -119,20 +110,6 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 14px;
-}
-
-.custom-weights-heading span {
-  display: block;
-  color: var(--lime);
-  font:
-    900 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-  text-transform: uppercase;
 }
 
 .custom-weights-heading h2 {
@@ -153,8 +130,8 @@
 
 .custom-weights-heading button:hover {
   color: #0a0d11;
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .weight-control-grid {
@@ -183,16 +160,16 @@
 
 .weight-control small {
   color: #9ca3ad;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .weight-control input[type="range"] {
   width: 100%;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
 }
 
 .weight-control output {
-  color: var(--lime);
+  color: var(--accent);
   font:
     900 13px
     ui-monospace,

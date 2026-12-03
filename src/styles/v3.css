@@ -43,12 +43,13 @@ body {
   align-items: center;
   gap: 7px;
   padding: 0 13px;
-  color: #9ea6b1;
+  color: #a3aab4;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font-size: 12px;
-  font-weight: 800;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -58,9 +59,8 @@ body {
 }
 
 .v3-nav button.active {
-  color: #0a0d11;
-  background: var(--lime);
-  border-color: #9fce20;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .v3-model-status {

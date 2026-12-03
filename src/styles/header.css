@@ -23,22 +23,6 @@
   gap: 12px;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-
-  color: #0a0d11;
-  background: var(--lime);
-
-  border-radius: 3px;
-
-  font-size: 12px;
-  font-weight: 950;
-  letter-spacing: 0.05em;
-}
-
 .workbench-brand > div:last-child {
   display: flex;
   flex-direction: column;
@@ -46,23 +30,15 @@
 }
 
 .workbench-brand strong {
-  font-size: 16px;
-  font-weight: 850;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .workbench-brand span {
-  color: #8b939e;
-  font:
-    700 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: #a3aab4;
+  font-size: 12px;
 }
 
 .workbench-nav {
@@ -111,30 +87,16 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #949ba6;
-  font:
-    700 11px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  color: #a3aab4;
+  font-size: 13px;
 }
 
 .season-chip {
-  padding: 7px 10px;
-  color: #0a0d11;
-  background: var(--lime);
+  padding: 6px 9px;
+  color: var(--accent);
+  border: 1px solid #4a4f57;
   border-radius: 3px;
-  font:
-    900 12px
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font: 500 13px var(--font-mono);
 }
 
 .header-help {
